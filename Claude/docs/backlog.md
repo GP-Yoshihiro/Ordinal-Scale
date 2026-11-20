@@ -3,6 +3,7 @@
 PM（Codex／GPT）を置かない体制へ移ったため、計画と優先順位はこのファイルを正とする（旧 `GPT/` の週次計画・依頼文は削除済み。中身は git 履歴にのみ残る）。
 出典：Q5 実機確認（段階 A〜D、2026-11-20、Quest 3）の結果、[仕様書](spec/仕様書.md)、[Q-7 の要件](spec/Q-7_攻撃フィードバック要件.md)。
 証拠は `Claude/evidence/`（Q5 は `20261120-*`）。
+直近の引き継ぎ：[handoff.md](handoff.md)。
 
 ## 1. 修正項目（コード・表示）
 
@@ -38,7 +39,7 @@ PM（Codex／GPT）を置かない体制へ移ったため、計画と優先順�
 
 | # | 内容 |
 | --- | --- |
-| R1 | Q5 の作業ブランチ `claude/eloquent-ritchie-5txq53`（未 push）を push し、main へ入れる |
+| R1 | Q5 の作業ブランチ `claude/eloquent-ritchie-5txq53` を main へ入れる（2026-11-20 に push 済み。PR は未作成） |
 | R2 | 旧チェックアウト（`/Users/macbook/dev/Ordinal-Scale`、ブランチ `codex/quest-q2-integration`）に残る Codex の未コミット変更・未追跡ファイル（`GPT/` の更新、`UnitySkeleton/`、`verification-backup/` など）を片付ける。必要な仕様・証拠はこのブランチの `Claude/docs/spec/`・`Claude/evidence/` へ移し済み |
 | R3 | `codex/*` ブランチ（10本）を消すか残すか決める |
 | R4 | 記録票（[Q0 スモーク](spec/Quest_Q0_実機スモーク.md)・[実機受入記録票](spec/Quest_実機受入記録票.md)）へ Q5 の結果を転記する（旧体制では PM が転記する前提だった） |
