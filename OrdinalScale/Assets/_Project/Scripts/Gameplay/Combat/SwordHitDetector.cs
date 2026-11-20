@@ -17,6 +17,8 @@ namespace OrdinalScale.Gameplay.Combat
     /// - 触れ続け：接触が終わったときにログ「接触終了：Nフレーム触れ続け」。
     /// - 空振り：振りが終わったときにログ「結果=空振り」。
     /// - 振り中は刃が黄色。
+    /// - Q-7：ヘッドセット内で読める反応（StrikeFeedbackView）。命中した場所と剣筋を敵の体の表面に描き、
+    ///   敵の横に接触ログ（命中・ゆっくり接触・同じ振りで再接触・空振り）を数秒出す。表示だけで判定は変えない。
     ///
     /// 体力の減少・撃破・勝敗は Q2 の範囲（ここでは命中を数えるだけ）。
     /// 調整値は SwordTuningAsset（仮の値）。再生中に変えると判定の途中状態と回数を初期化して新しい値で続ける。
@@ -71,6 +73,11 @@ namespace OrdinalScale.Gameplay.Combat
         private float _bladeFlashUntil;
 
         private SwingState _lastSwing;
+        private StrikeFeedbackView _feedback;
+        private Camera _camera;
+        // 命中した場所を描くための前フレームの刃（判定器の中の値と同じ扱い：飛び・間隔の空きでは使わない）
+        private BladeSample _previousSample;
+        private bool _hasPreviousSample;
         private GUIStyle _hudStyle;
 
         /// <summary>有効な命中の回数（Q2 で体力に接続する）。</summary>
@@ -98,6 +105,7 @@ namespace OrdinalScale.Gameplay.Combat
             if (bladeView == null) bladeView = FindAnyObjectByType<SwordPoseDebugView>();
             if (rig == null) Debug.LogError($"[{nameof(SwordHitDetector)}] シーンに PlatformRig がありません。", this);
             _flashBlock = new MaterialPropertyBlock();
+            _feedback = new StrikeFeedbackView(transform, hitColor, slowContactColor, repeatContactColor);
             ApplyTuning(force: true);
         }
 
@@ -110,6 +118,8 @@ namespace OrdinalScale.Gameplay.Combat
         {
             if (placement != null) placement.Placed -= OnEnemyPlaced;
             EndEnemyFlash();
+            _feedback?.HideAll();
+            _hasPreviousSample = false;
             // 判定を止めた（撃破後など）ときに、命中の色が残らないようにする
             if (bladeView != null) bladeView.SetTint(bladeView.BaseColor);
         }
@@ -122,16 +132,32 @@ namespace OrdinalScale.Gameplay.Combat
             if (source == null || _tracker == null) return;
 
             source.TryGetBladePose(out var pose);
-            var swing = _tracker.Step(pose.ToSample());
+            var sample = pose.ToSample();
+            var swing = _tracker.Step(sample);
             _lastSwing = swing;
 
             var verdict = HitVerdict.NoContact;
             AcquireTarget();
-            if (_volume != null && _target.activeInHierarchy) verdict = _tracker.Resolve(_targetId, _volume.ToCapsule());
+            var hasBody = _volume != null && _target.activeInHierarchy;
+            var body = hasBody ? _volume.ToCapsule() : default;
+            if (hasBody) verdict = _tracker.Resolve(_targetId, body);
+
+            // Q-7 の表示（判定の結果を受け取るだけ）
+            if (_camera == null) _camera = Camera.main;
+            _feedback.Tick(hasBody ? _target.transform : null, hasBody, body, _camera, Time.time);
+            var hasPrevious = _hasPreviousSample && swing.Break != SwingBreak.Jump && swing.Break != SwingBreak.Gap;
 
             _events.Clear();
             _recorder.Process(swing, verdict, _events);
-            for (var i = 0; i < _events.Count; i++) Handle(_events[i]);
+            for (var i = 0; i < _events.Count; i++) Handle(_events[i], sample, hasPrevious, hasBody, body);
+
+            // 命中で撃破になり判定が止められた（OnDisable 済み）ときは、もう描かない
+            if (enabled)
+            {
+                if (hasBody && swing.IsSwinging) _feedback.AddPathSample(sample, body, _camera);
+                _previousSample = sample;
+                _hasPreviousSample = true;
+            }
 
             UpdateVisuals(swing);
         }
@@ -143,6 +169,7 @@ namespace OrdinalScale.Gameplay.Combat
             _recorder.Reset();
             _recentCount = 0;
             _recentNext = 0;
+            _feedback?.HideAll();
             Debug.Log("[OrdinalScale][Q1] 剣の判定と回数を初期化しました。", this);
         }
 
@@ -197,6 +224,7 @@ namespace OrdinalScale.Gameplay.Combat
 
             if (_target != null) _tracker.Forget(_targetId);
             EndEnemyFlash();
+            _feedback.ClearOnBody();
             _target = enemy;
             _volume = null;
             _targetRenderers = null;
@@ -214,10 +242,11 @@ namespace OrdinalScale.Gameplay.Combat
             _targetRenderers = enemy.GetComponentsInChildren<Renderer>(true);
         }
 
-        private void Handle(in StrikeEvent e)
+        private void Handle(in StrikeEvent e, in BladeSample sample, bool hasPrevious, bool hasBody, in BodyCapsule body)
         {
             PushRecent(StrikeMessages.ShortCode(e));
             Struck?.Invoke(e);
+            ShowFeedback(e, sample, hasPrevious, hasBody, body);
 
             if (e.Kind != StrikeEventKind.SwingStarted || logSwingStart)
             {
@@ -236,6 +265,28 @@ namespace OrdinalScale.Gameplay.Combat
                     break;
                 case StrikeEventKind.RepeatContact:
                     FlashBlade(repeatContactColor);
+                    break;
+            }
+        }
+
+        private void ShowFeedback(in StrikeEvent e, in BladeSample sample, bool hasPrevious, bool hasBody, in BodyCapsule body)
+        {
+            if (!enabled) return; // Struck の受け手（BattleController）が撃破で判定を止めた後
+            var now = Time.time;
+            _feedback.Log(e, now);
+            switch (e.Kind)
+            {
+                case StrikeEventKind.SwingStarted:
+                    _feedback.OnSwingStarted();
+                    break;
+                case StrikeEventKind.SwingEnded:
+                    _feedback.OnSwingEnded(e.SwingId, now);
+                    break;
+                case StrikeEventKind.Hit:
+                case StrikeEventKind.SlowContact:
+                case StrikeEventKind.RepeatContact:
+                    if (hasBody && SwordContact.TryFindContact(_previousSample, hasPrevious, sample, body, _activeTuning, out var contact))
+                        _feedback.OnContact(e, contact, body, _camera, now);
                     break;
             }
         }

@@ -35,6 +35,25 @@ namespace OrdinalScale.Core.Combat
         public float AxisTopY => BaseY + Height - Radius;
     }
 
+    /// <summary>表示用（Q-7）：刃上の点（BladeX/Y/Z）と体の中心線上の点の高さ（AxisY）、その間の距離。</summary>
+    public readonly struct BladeAxisPoints
+    {
+        public float BladeX { get; }
+        public float BladeY { get; }
+        public float BladeZ { get; }
+        public float AxisY { get; }
+        public float Distance { get; }
+
+        public BladeAxisPoints(float bladeX, float bladeY, float bladeZ, float axisY, float distance)
+        {
+            BladeX = bladeX;
+            BladeY = bladeY;
+            BladeZ = bladeZ;
+            AxisY = axisY;
+            Distance = distance;
+        }
+    }
+
     /// <summary>
     /// 刃（手元→刃先の線分）と体のカプセルの接触判定。UnityEngine を使わない純粋な幾何計算。
     /// 前フレームと今フレームの刃の間を補間して調べる（掃引）ので、1フレームで体を通り抜ける速い振りも接触として拾う。
@@ -85,10 +104,86 @@ namespace OrdinalScale.Core.Combat
                 body.BaseX, body.AxisBottomY, body.BaseZ, body.BaseX, body.AxisTopY, body.BaseZ);
         }
 
+        /// <summary>
+        /// 表示用（Q-7）：刃（手元→刃先）上で体の中心線に最も近い点と、中心線上の最も近い点の高さ。
+        /// 判定は Touches が行う。これは命中した場所・剣筋を描くためだけに使い、判定の結果を変えない。
+        /// </summary>
+        public static BladeAxisPoints ClosestToAxis(in BladeSample blade, in BodyCapsule body)
+        {
+            var d = SegmentSegmentClosest(
+                blade.HiltX, blade.HiltY, blade.HiltZ, blade.TipX, blade.TipY, blade.TipZ,
+                body.BaseX, body.AxisBottomY, body.BaseZ, body.BaseX, body.AxisTopY, body.BaseZ,
+                out var s, out var t);
+            var bs = (float)s;
+            return new BladeAxisPoints(
+                Lerp(blade.HiltX, blade.TipX, bs), Lerp(blade.HiltY, blade.TipY, bs), Lerp(blade.HiltZ, blade.TipZ, bs),
+                Lerp(body.AxisBottomY, body.AxisTopY, (float)t), d);
+        }
+
+        /// <summary>
+        /// 表示用（Q-7）：このフレームで刃が体に触れた場所。Touches と同じ掃引で、最初に届いた途中位置の
+        /// ClosestToAxis を返す（届かなければ最も近づいた位置）。current が追跡外なら false。
+        /// </summary>
+        public static bool TryFindContact(in BladeSample previous, bool hasPrevious, in BladeSample current,
+            in BodyCapsule body, SwordTuning tuning, out BladeAxisPoints contact)
+        {
+            contact = default;
+            if (!current.IsTracked) return false;
+            tuning = tuning ?? SwordTuning.Default;
+            var reach = body.Radius + tuning.BladeRadius;
+
+            if (!hasPrevious || !previous.IsTracked)
+            {
+                contact = ClosestToAxis(current, body);
+                return true;
+            }
+
+            var move = Math.Max(
+                Distance(previous.TipX, previous.TipY, previous.TipZ, current.TipX, current.TipY, current.TipZ),
+                Distance(previous.HiltX, previous.HiltY, previous.HiltZ, current.HiltX, current.HiltY, current.HiltZ));
+            var steps = (int)Math.Ceiling(move / tuning.SweepStepMeters);
+            if (steps < 1) steps = 1;
+            if (steps > tuning.MaxSweepSteps) steps = tuning.MaxSweepSteps;
+
+            var best = default(BladeAxisPoints);
+            var hasBest = false;
+            for (var i = 0; i <= steps; i++)
+            {
+                var t = (float)i / steps;
+                var sample = new BladeSample(current.Time, true,
+                    Lerp(previous.HiltX, current.HiltX, t), Lerp(previous.HiltY, current.HiltY, t), Lerp(previous.HiltZ, current.HiltZ, t),
+                    Lerp(previous.TipX, current.TipX, t), Lerp(previous.TipY, current.TipY, t), Lerp(previous.TipZ, current.TipZ, t));
+                var c = ClosestToAxis(sample, body);
+                if (c.Distance <= reach)
+                {
+                    contact = c;
+                    return true;
+                }
+
+                if (!hasBest || c.Distance < best.Distance)
+                {
+                    best = c;
+                    hasBest = true;
+                }
+            }
+
+            contact = best;
+            return true;
+        }
+
         /// <summary>2つの線分の最短距離（Ericson『Real-Time Collision Detection』5.1.9 の方法）。</summary>
         public static float SegmentSegmentDistance(
             float p1x, float p1y, float p1z, float q1x, float q1y, float q1z,
             float p2x, float p2y, float p2z, float q2x, float q2y, float q2z)
+        {
+            return SegmentSegmentClosest(p1x, p1y, p1z, q1x, q1y, q1z, p2x, p2y, p2z, q2x, q2y, q2z, out _, out _);
+        }
+
+        // 最短距離と、そのときの各線分上の位置（0〜1：s は1本目、t は2本目）
+        private static float SegmentSegmentClosest(
+            float p1x, float p1y, float p1z, float q1x, float q1y, float q1z,
+            float p2x, float p2y, float p2z, float q2x, float q2y, float q2z,
+            out double s, out double t)
         {
             const double eps = 1e-12;
             double d1x = q1x - p1x, d1y = q1y - p1y, d1z = q1z - p1z;
@@ -98,7 +193,6 @@ namespace OrdinalScale.Core.Combat
             var e = d2x * d2x + d2y * d2y + d2z * d2z;
             var f = d2x * rx + d2y * ry + d2z * rz;
 
-            double s, t;
             if (a <= eps && e <= eps)
             {
                 s = 0;

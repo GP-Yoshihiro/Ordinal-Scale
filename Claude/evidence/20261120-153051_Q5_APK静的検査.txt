@@ -1,0 +1,13 @@
+Quest Q5 APK 静的検査
+日時: 20261120-153051／コミット: 6e3cba3
+対象: OrdinalScale/Builds/Android/OrdinalScale_Quest_dev.apk（GitHub に入れない）
+SHA-256: 72594884d43e98c037d18dd0f7ee9766dd0d94826359f40773763280c72ba4cf
+サイズ: 63M
+OK  package=com.gpyoshihiro.ordinalscale
+OK  native-code=arm64-v8a
+OK  起動できる Activity がある
+OK  OpenXR の権限（org.khronos.openxr.permission.OPENXR）
+OK  パススルーの宣言（com.oculus.feature.PASSTHROUGH）
+起動する Activity: com.unity3d.player.UnityPlayerActivity
+OK  署名の検証（apksigner verify）
+NG の件数: 0

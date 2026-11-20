@@ -5,7 +5,7 @@ namespace OrdinalScale.Gameplay.Battle
 {
     /// <summary>
     /// 戦闘の最小限の表示（E3：HP の減少が見える）。プレハブやマテリアルのアセットを増やさず、実行時にプリミティブで作る。
-    /// - 敵の頭上の HP バー（背景＋赤い残量。左詰めで減る）。常にカメラの方を向く。
+    /// - 敵の頭上の HP バー（背景＋緑の残量。現在 HP／最大 HP の割合で左詰めに減る（Q-7））。常にカメラの方を向く。
     /// - その下にプレイヤーの HP バー（青。Q3）。
     /// - 敵の攻撃の予備動作中、敵の頭上に赤い予告の印（Q3。この間に下がれば避けられる）。
     /// - 決着時の「VICTORY」／「DEFEAT」の文字（敵がいた位置の上）。
@@ -19,7 +19,8 @@ namespace OrdinalScale.Gameplay.Battle
         [Tooltip("体の上端からバーまでの高さ（m）。")]
         [SerializeField, Min(0f)] private float barAboveHead = 0.2f;
         [SerializeField] private Color barBackColor = new Color(0.12f, 0.12f, 0.12f);
-        [SerializeField] private Color barFillColor = new Color(0.95f, 0.2f, 0.2f);
+        // Q-7：敵の HP は緑。旧名 barFillColor（赤）はシーンに残っていても読まない（名前を変えて既定の緑を効かせる）
+        [SerializeField] private Color enemyFillColor = new Color(0.2f, 0.85f, 0.3f);
         [SerializeField] private Color playerFillColor = new Color(0.25f, 0.55f, 1f);
         [SerializeField] private Color warningColor = new Color(1f, 0.15f, 0.1f);
         [SerializeField] private Color victoryColor = new Color(1f, 0.85f, 0.2f);
@@ -45,7 +46,7 @@ namespace OrdinalScale.Gameplay.Battle
             _barRoot = new GameObject("EnemyHealthBar").transform;
             _barRoot.SetParent(transform, false);
             CreateQuad("Back", _barRoot, barBackColor, new Vector3(barWidth, barHeight, 0.005f), Vector3.zero);
-            _fill = CreateQuad("Fill", _barRoot, barFillColor, new Vector3(barWidth, barHeight * 0.75f, 0.006f), new Vector3(0f, 0f, -0.006f));
+            _fill = CreateQuad("Fill", _barRoot, enemyFillColor, new Vector3(barWidth, barHeight * 0.75f, 0.006f), new Vector3(0f, 0f, -0.006f));
             // プレイヤーの HP（Q3）：敵のバーのすぐ下に青で出す（ヘッドセット内でも被弾が分かるように）
             var playerY = -barHeight * 1.4f;
             CreateQuad("PlayerBack", _barRoot, barBackColor, new Vector3(barWidth, barHeight * 0.6f, 0.005f), new Vector3(0f, playerY, 0f));

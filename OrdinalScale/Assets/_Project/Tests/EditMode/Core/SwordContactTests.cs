@@ -105,6 +105,48 @@ namespace OrdinalScale.Core.Tests
         }
 
         [Test]
+        public void ClosestToAxisFindsTheNearestPointOnTheBlade()
+        {
+            // 体の 0.5m 手前を横切る刃：刃上の最も近い点は正面 (0,0.8,-0.5)、中心線上は同じ高さ
+            var c = SwordContact.ClosestToAxis(Blade(-1f, 0.8f, -0.5f, 1f, 0.8f, -0.5f), Body);
+            Assert.That(c.BladeX, Is.EqualTo(0f).Within(1e-4f));
+            Assert.That(c.BladeY, Is.EqualTo(0.8f).Within(1e-4f));
+            Assert.That(c.BladeZ, Is.EqualTo(-0.5f).Within(1e-4f));
+            Assert.That(c.AxisY, Is.EqualTo(0.8f).Within(1e-4f));
+            Assert.That(c.Distance, Is.EqualTo(0.5f).Within(1e-4f));
+        }
+
+        [Test]
+        public void ClosestToAxisClampsToTheAxisEnds()
+        {
+            // 頭より上の刃：中心線上の点は上端 (y=1.35) に止まる
+            var c = SwordContact.ClosestToAxis(Blade(0f, 2f, -1f, 0f, 2f, 0f), Body);
+            Assert.That(c.BladeZ, Is.EqualTo(0f).Within(1e-4f));
+            Assert.That(c.AxisY, Is.EqualTo(1.35f).Within(1e-4f));
+            Assert.That(c.Distance, Is.EqualTo(0.65f).Within(1e-4f));
+        }
+
+        [Test]
+        public void TryFindContactReturnsWhereTheSweepFirstReachesTheBody()
+        {
+            // 左から右へ体を横切る刃：最初に届いた途中位置（体の左側・高さ1m）を返す
+            var left = Blade(-0.5f, 1f, -1f, -0.5f, 1f, 0f);
+            var right = Blade(0.5f, 1f, -1f, 0.5f, 1f, 0f);
+            var reach = Body.Radius + SwordTuning.Default.BladeRadius;
+            Assert.That(SwordContact.TryFindContact(left, true, right, Body, SwordTuning.Default, out var c), Is.True);
+            Assert.That(c.Distance, Is.LessThanOrEqualTo(reach));
+            Assert.That(c.BladeX, Is.LessThan(0f));
+            Assert.That(c.BladeY, Is.EqualTo(1f).Within(1e-4f));
+            Assert.That(c.AxisY, Is.EqualTo(1f).Within(1e-4f));
+        }
+
+        [Test]
+        public void TryFindContactNeedsATrackedBlade()
+        {
+            Assert.That(SwordContact.TryFindContact(default, false, BladeSample.Untracked(0), Body, SwordTuning.Default, out _), Is.False);
+        }
+
+        [Test]
         public void InvalidCapsuleIsRejected()
         {
             Assert.That(() => new BodyCapsule(0f, 0f, 0f, 0.4f, 0.25f), Throws.TypeOf<System.ArgumentOutOfRangeException>());

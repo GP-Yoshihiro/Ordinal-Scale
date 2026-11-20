@@ -90,7 +90,7 @@ echo $?   # 0 = 成功
 
 **Q2 の変更を取り込んだら、メニュー3で `Quest_MR.unity` をもう一度作り直す**（`BattleController`・`BattleView` が追加される）。メニュー4で `戦闘の進行（BattleController…）` が OK になることを確認してから再生する。
 
-画面右上に `Q2 battle  round N`・`enemy HP 現在/最大`・`valid hits`・`state`（FIGHTING／VICTORY）が出る。敵の頭上には赤い HP バーが出て、命中のたびに右から短くなる。Console には `[OrdinalScale][Q2] …` が日本語で出る。撃破に必要な有効命中数は `Battle` の `BattleController` の `Hits To Defeat`（初期10・試遊で調整する値。再生中の変更は次の再生から反映）。
+画面右上に `Q2 battle  round N`・`enemy HP 現在/最大`・`valid hits`・`state`（FIGHTING／VICTORY）が出る。敵の頭上には緑の HP バー（Q-7 で赤から変更）が出て、命中のたびに右から短くなる。Console には `[OrdinalScale][Q2] …` が日本語で出る。撃破に必要な有効命中数は `Battle` の `BattleController` の `Hits To Defeat`（初期10・試遊で調整する値。再生中の変更は次の再生から反映）。
 
 | # | 場面 | 操作 | 期待 |
 | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ echo $?   # 0 = 成功
 
 #### Q3 の確認：敵の移動・反撃、プレイヤーの敗北（Q-3・Q-5）
 
-Q3 の変更を取り込んだら**メニュー3でシーンを作り直し**、メニュー4で `敵の移動・反撃とプレイヤーの敗北（Q3…）` が OK になることを確認する。値はすべて仮（`BattleController`：プレイヤーHP 5、接近 0.5m/s、攻撃距離 1.2m、届く距離 1.5m、安全範囲 半径1m、予備動作 0.8秒、硬直 2秒、開始待ち 1.5秒）。右上に `player HP`・`enemy hits`・`enemy`（WAITING／APPROACHING／WINDUP／RECOVERING）が加わり、敵の頭上の赤いバーの下に青いプレイヤーHPバーが出る。Editor ではカメラが動かないので回避はできない（回避は Core のテストと実機で確認）。
+Q3 の変更を取り込んだら**メニュー3でシーンを作り直し**、メニュー4で `敵の移動・反撃とプレイヤーの敗北（Q3…）` が OK になることを確認する。値はすべて仮（`BattleController`：プレイヤーHP 5、接近 0.5m/s、攻撃距離 1.2m、届く距離 1.5m、安全範囲 半径1m、予備動作 0.8秒、硬直 2秒、開始待ち 1.5秒）。右上に `player HP`・`enemy hits`・`enemy`（WAITING／APPROACHING／WINDUP／RECOVERING）が加わり、敵の頭上の緑のバーの下に青いプレイヤーHPバーが出る。Editor ではカメラが動かないので回避はできない（回避は Core のテストと実機で確認）。
 
 | # | 場面 | 操作 | 期待 |
 | --- | --- | --- | --- |
