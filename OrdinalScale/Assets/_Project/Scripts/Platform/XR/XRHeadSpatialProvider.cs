@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using OrdinalScale.Core.Spatial;
 using UnityEngine;
 using UnityEngine.XR;
@@ -22,6 +23,11 @@ namespace OrdinalScale.Platform.XR
 
         private InputDevice _head;
 
+        // 診断：追跡原点のモードと Camera Offset の高さ（Q5 段階 A4 で敵が床から浮いた件の切り分け）
+        private static readonly List<XRInputSubsystem> s_InputSubsystems = new List<XRInputSubsystem>();
+        private string _lastOriginLog;
+        private float _nextOriginCheck;
+
         public bool IsReady => headCamera != null && floorReference != null && CurrentPhase() == TrackingPhase.Tracking;
 
         // Quest のパススルー表示はカメラ画像をアプリへ渡さないため、実行時のカメラ許可は不要（Granted 扱い）。
@@ -40,6 +46,35 @@ namespace OrdinalScale.Platform.XR
         private void Awake()
         {
             if (headCamera == null) headCamera = Camera.main;
+        }
+
+        private void Update()
+        {
+            if (Time.unscaledTime < _nextOriginCheck) return;
+            _nextOriginCheck = Time.unscaledTime + 1f;
+            LogTrackingOriginIfChanged();
+        }
+
+        /// <summary>
+        /// 追跡原点のモード・Camera Offset の高さ・床の高さを、変わったときだけログへ出す。
+        /// Floor なら Camera Offset は 0 で頭の高さは床からの実測、Device なら XR Origin の Camera Y Offset（既定 1.1176m）が足される。
+        /// </summary>
+        private void LogTrackingOriginIfChanged()
+        {
+            if (!XRSettings.isDeviceActive || headCamera == null) return;
+
+            SubsystemManager.GetSubsystems(s_InputSubsystems);
+            var mode = s_InputSubsystems.Count > 0 ? s_InputSubsystems[0].GetTrackingOriginMode().ToString() : "入力サブシステムなし";
+            var supported = s_InputSubsystems.Count > 0 ? s_InputSubsystems[0].GetSupportedTrackingOriginModes().ToString() : "-";
+            var offset = headCamera.transform.parent;
+            var offsetY = offset != null ? offset.localPosition.y : 0f;
+            var floorY = floorReference != null ? floorReference.position.y : 0f;
+
+            var key = $"{mode}|{supported}|{offsetY:F2}|{floorY:F2}";
+            if (key == _lastOriginLog) return;
+            _lastOriginLog = key;
+
+            Debug.Log($"[OrdinalScale][Q0] 追跡原点: mode={mode} supported={supported} cameraOffsetY={offsetY:F2} floorY={floorY:F2} headY={headCamera.transform.position.y:F2}");
         }
 
         public bool TryGetFloorHeight(out float floorY)
