@@ -20,7 +20,7 @@ namespace OrdinalScale.EditorTools
     /// 1. パッケージ追加（QuestPackageInstaller）→ 2. 設定適用 → 3. シーン作成 → 4. 検証 → 5. APK ビルド の順に使う。
     /// iPhone 用の設定（iOS の XR ローダー・ビルド対象シーン・縦持ち固定）には触れない。
     /// ただし画面の向きは Android と iOS で共有の値なので、APK ビルドの間だけ Landscape Left にして戻す（QuestBuildOrientation）。
-    /// 検証とビルドの結果は Claude/reports/evidence/ に残す。Quest 実機での合否はここでは判定しない。
+    /// 検証とビルドの結果は Claude/evidence/ に残す。Quest 実機での合否はここでは判定しない。
     /// </summary>
     public static class QuestMRSetup
     {

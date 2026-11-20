@@ -1,6 +1,6 @@
 # 剣の命中判定の設計（Quest の剣入力／Editor の代替操作）
 
-状態：**命中条件は確定**（2026-09-30 ユーザー決定。GPT 仕様書 main `206cb12` の E2・Q-2、要件インタビュー Q6）。実装方式は Claude が決める。速度などの数値は仮置きで、Quest 実機で調整する。2026-10-09 の Q0 で入力の境界（`ISwordPoseSource`・`BladePose`・Core の `BladeSample`）と、Quest／Editor の姿勢の入力源を実装した（[quest-xr-setup.md](quest-xr-setup.md)）。同日、**Q1 の Core 側の判定（3.2 の規則・振り判定・接触の掃引）を先行実装**し、`dotnet test` 相当で4章のテストを含む53件が成功（7章）。**Unity（Gameplay への接続・Editor 操作）と Quest 実機では未確認**。
+状態：**命中条件は確定**（2026-09-30 ユーザー決定。[仕様書](spec/仕様書.md) の E2・Q-2、[要件インタビュー](spec/要件定義_インタビュー.md) Q6）。実装方式は Claude が決める。速度などの数値は仮置きで、Quest 実機で調整する。2026-10-09 の Q0 で入力の境界（`ISwordPoseSource`・`BladePose`・Core の `BladeSample`）と、Quest／Editor の姿勢の入力源を実装した（[quest-xr-setup.md](quest-xr-setup.md)）。同日、**Q1 の Core 側の判定（3.2 の規則・振り判定・接触の掃引）を先行実装**し、`dotnet test` 相当で4章のテストを含む53件が成功（7章）。**Unity（Gameplay への接続・Editor 操作）と Quest 実機では未確認**。
 
 ## 1. 確定した命中条件
 
@@ -119,6 +119,6 @@
 | 追加したテスト | 振りの最短時間・ヒステリシス・サンプル間隔の空き・同時刻サンプル、体全体が同じ当たり判定（C6）、刃の太さ、1振りで複数の敵、しきい値を変えると同じ動きが命中／押し当てに変わること（C8） |
 | テストの効き目 | 規則（C1/C2・C3・C5・掃引・飛び・ヒステリシス・最短時間）を1つずつ外した版で、それぞれ対応するテストが失敗することを確認 |
 | Unity 側（2026-10-10 実装） | `SwordHitDetector`（Gameplay：判定の接続・ログ・色）、`EditorSwordPoseSource` のドラッグ操作と換算（Core の `DragBladeModel`）、`SwordTuningAsset`（Inspector で調整）、`EnemyHitVolume`（体のカプセル）、出来事の分類 `StrikeEventRecorder`（Core）。Editor 手順は [quest-xr-setup.md](quest-xr-setup.md) 2-3 |
-| 確認状況 | Core 112件は開発者の Unity EditMode で成功（2026-10-10、`Claude/reports/evidence/20261010-115406_Q1_Unity_EditMode.xml`）。10-10 追加分（Core 24件・Unity 側の接続）は **Unity では未確認**。Quest 実機での全項目（6章）は未確認。しきい値・換算係数はすべて仮の値 |
+| 確認状況 | Core 112件は開発者の Unity EditMode で成功（2026-10-10、`Claude/evidence/20261010-115406_Q1_Unity_EditMode.xml`）。10-10 追加分（Core 24件・Unity 側の接続）は **Unity では未確認**。Quest 実機での全項目（6章）は未確認。しきい値・換算係数はすべて仮の値 |
 
 判定の順序（同じフレームで「接触していない」→「触れ続け」→「振り中でない」→「この振りで命中済み」の順に理由を1つ返す）は、ログで不命中の原因を区別できるようにするため。

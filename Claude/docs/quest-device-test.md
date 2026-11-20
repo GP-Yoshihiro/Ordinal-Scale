@@ -1,8 +1,8 @@
 # Quest 3／3S 実機確認の手順（Q5）
 
 状態：**手順とツールは用意済み。クラウドで Unity API への型検査とスクリプトの動作確認は済み。Unity Editor と実機では未実施**（2026-10-24、Claude）。
-対象：`GPT/plans/2026-10-09_Quest戦闘開発.md` の Q5「起動→パススルー→剣接触→反撃→勝敗→再挑戦の順に確認手順と修正優先順位を固める。完成済み機能だけを先行して測る」。
-受入の記録先は GPT の `GPT/verification/Quest_Q0_実機スモーク.md`（段階 A）と `GPT/verification/Quest_実機受入記録票.md`（段階 C・D）。Claude はそれらを編集しない。この手順で作られる証拠ファイルをもとに GPT が転記する。
+対象：[Quest 戦闘開発計画](spec/Quest戦闘開発計画.md) の Q5「起動→パススルー→剣接触→反撃→勝敗→再挑戦の順に確認手順と修正優先順位を固める。完成済み機能だけを先行して測る」。
+受入の記録先は [Q0 スモーク](spec/Quest_Q0_実機スモーク.md)（段階 A）と [実機受入記録票](spec/Quest_実機受入記録票.md)（段階 C・D）。この手順で作られる証拠ファイルをもとに Claude が転記する。
 
 ## 0. 合否の扱い
 
@@ -17,7 +17,7 @@
 | 開発者モード | **有効**（2026-10-24 にユーザーから、それまで実機検証に使っていたと連絡あり）。当日は3章の `check` で `OK` になることだけ確かめる | ― |
 | 使う APK | このブランチの最新コミットで `tools/quest/prepare_apk.sh`（6章）から作った APK（Q5 のコード変更を含むため、作り直しが1回必要）。SHA-256 を記録 | 開発者 |
 | 場所と安全範囲 | 2章の広さを満たす場所。ガーディアン（境界）を「ルームスケール」で設定 | ユーザー・開発者 |
-| 受入時の固定値 | 撃破に必要な有効命中 **10**、プレイヤー HP **5**、敵の距離 2m・安全範囲 半径1m（いずれも現在の仮の値）。段階 C の前に変えるなら、変えた値で APK を作り直してから受入する | GPT（受入条件）・Claude（技術値） |
+| 受入時の固定値 | 撃破に必要な有効命中 **10**、プレイヤー HP **5**、敵の距離 2m・安全範囲 半径1m（いずれも現在の仮の値）。段階 C の前に変えるなら、変えた値で APK を作り直してから受入する | ユーザー（受入条件）・Claude（技術値） |
 | 人数 | **2人推奨**：装着者と、Mac の画面でログを見て記録する人 | ユーザー |
 
 導入は `adb install`（下の `tools/quest/quest_device.sh`）を使う。Meta Quest Developer Hub（ドラッグで導入）も使えるが、Meta アカウントでのログインが要るためユーザー判断とする。
@@ -67,7 +67,7 @@ tools/quest/quest_device.sh install   # 既定は OrdinalScale/Builds/Android/Or
 
 各段階は `run <ラベル>` で始める。**装着する人がヘッドセットをかぶって立ち位置についたら、記録する人が Enter** を押す。アプリが起動し直り、`[OrdinalScale]` の行とエラーが Mac に表示されながら保存される。終わったら Mac で **Ctrl-C**。集計が表示され、次の2つが保存される。
 
-- `Claude/reports/evidence/YYYYMMDD-HHMMSS_Q5_<ラベル>_ログ.txt`：集計と `[OrdinalScale]`・エラーの行（コミットする）
+- `Claude/evidence/YYYYMMDD-HHMMSS_Q5_<ラベル>_ログ.txt`：集計と `[OrdinalScale]`・エラーの行（コミットする）
 - `OrdinalScale/Builds/DeviceLogs/…_logcat_full.txt`：生ログ（`.gitignore` 済み。GitHub に入れない）
 
 ヘッドセット内では Editor の画面左上・右上の文字（回数・HP の数字）は**出ない**。見て分かるのは次の反応だけなので、回数は Mac のログで数える。
@@ -181,7 +181,7 @@ tools/quest/quest_device.sh run walk-1
 | --- | --- | --- | --- |
 | P0 | 導入できない・起動しない・すぐ落ちる | `install` の表示、集計の「エラー」「クラッシュ」行 | ログを Claude へ。設定・権限の修正（Claude 1〜2時間） |
 | P0 | パススルーが黒い／`実行環境: XRなし` | ログの1行目 | OpenXR の Meta Quest 機能・URP の背景設定（Claude 1〜2時間） |
-| P0 | 敵が見えない・床から大きく浮く／沈む | `敵を正面に配置 … floorY` | 追跡原点・床の高さの扱い（Claude 1時間）。部屋の床に置く方式 B（`quest-xr-setup.md` 4章）は範囲変更として PM へ |
+| P0 | 敵が見えない・床から大きく浮く／沈む | `敵を正面に配置 … floorY` | 追跡原点・床の高さの扱い（Claude 1時間）。部屋の床に置く方式 B（`quest-xr-setup.md` 4章）は範囲変更としてユーザーへ確認 |
 | P1 | 刃が出ない・向きが違う・ずれる | `剣:` の行、`追跡の途切れ` の数 | Blade Local Euler・刃の長さ（Claude 0.5時間＋再ビルド） |
 | P1 | 命中・不命中の区別が意図と合わない | 段階 B の3つの速度の行 | `SwordTuning.asset`（開発者がその場で 20分）。区別の規則そのものの問題なら Claude（2〜3時間） |
 | P2 | パネルが選べない・誤って決まる | `2択パネルを表示`、`2択：…を選択` | レイの向き（Ray Local Euler）・待ち時間。だめなら A＝再挑戦／B 長押し＝終了の代替（Claude 0.5時間） |
@@ -218,7 +218,7 @@ tools/quest/prepare_apk.sh
 
 `prepare_apk.sh` は次を順に行い、途中で失敗したらそこで止まって、Claude へ渡すものを表示する。
 
-| # | 内容 | 合格 | 証拠（`Claude/reports/evidence/`） |
+| # | 内容 | 合格 | 証拠（`Claude/evidence/`） |
 | --- | --- | --- | --- |
 | 1 | EditMode テスト（バッチ実行） | すべて成功 | `…_Q5_Unity_EditMode.xml` |
 | 2 | 設定検証＋APK ビルド（メニュー4・5 と同じ `BuildApkFromCommandLine`） | NG 0・ビルド成功・画面の向きの復元 | `…_Q0_Quest設定検証.txt`、`…_Q0_Androidビルド.txt` |

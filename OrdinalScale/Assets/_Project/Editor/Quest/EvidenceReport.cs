@@ -7,7 +7,7 @@ using UnityEngine;
 namespace OrdinalScale.EditorTools
 {
     /// <summary>
-    /// OK/NG の一覧を作り、リポジトリの Claude/reports/evidence/ とクリップボードに残す（Quest 用）。
+    /// OK/NG の一覧を作り、リポジトリの Claude/evidence/ とクリップボードに残す（Quest 用）。
     /// iOS 用（IOSARSetup の内部クラス）と同じ書式。アセンブリが分かれているため複製している。
     /// </summary>
     internal sealed class EvidenceReport
@@ -44,7 +44,7 @@ namespace OrdinalScale.EditorTools
             try
             {
                 // Application.dataPath = <repo>/OrdinalScale/Assets
-                var dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Claude", "reports", "evidence"));
+                var dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Claude", "evidence"));
                 Directory.CreateDirectory(dir);
                 var path = Path.Combine(dir, $"{DateTime.Now:yyyyMMdd-HHmmss}_{_title.Replace(' ', '_')}.txt");
                 File.WriteAllText(path, Text, new UTF8Encoding(false));

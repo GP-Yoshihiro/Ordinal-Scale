@@ -13,7 +13,7 @@
 #
 # adb は環境変数 ADB → PATH → Unity 6000.5.10f1 付属の SDK の順に探す。
 # 生ログ（全行）は OrdinalScale/Builds/DeviceLogs/（.gitignore 済み）に置き、GitHub に入れない。
-# Claude/reports/evidence/ には [OrdinalScale] の行・エラーの行と集計だけを保存する（端末のシリアル番号は保存しない）。
+# Claude/evidence/ には [OrdinalScale] の行・エラーの行と集計だけを保存する（端末のシリアル番号は保存しない）。
 
 set -u
 
@@ -25,7 +25,7 @@ UNITY_VERSION="6000.5.10f1"
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DEFAULT_APK="$REPO_ROOT/OrdinalScale/Builds/Android/OrdinalScale_Quest_dev.apk"
 RAW_DIR="$REPO_ROOT/OrdinalScale/Builds/DeviceLogs"
-EVIDENCE_DIR="$REPO_ROOT/Claude/reports/evidence"
+EVIDENCE_DIR="$REPO_ROOT/Claude/evidence"
 TAG="[OrdinalScale]"
 # 証拠に残す行：アプリのログと、Unity のエラー・例外、Java／ネイティブのクラッシュ
 KEEP_PATTERN='\[OrdinalScale\]|E/Unity|Exception|E/AndroidRuntime|F/libc|E/DEBUG|FATAL'

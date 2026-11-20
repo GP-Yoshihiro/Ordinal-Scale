@@ -1,7 +1,7 @@
 # Quest 3／3S：XR 方式と Q0 のセットアップ手順
 
 状態：**Q0 実装済み・Editor／Android ビルド未確認**（2026-10-09、Claude）。
-対象：`GPT/plans/2026-10-09_Quest戦闘開発.md` の Q0、依頼 `GPT/requests/2026-10-09_Claude_Quest開発着手.md`。
+対象：[Quest 戦闘開発計画](spec/Quest戦闘開発計画.md) の Q0（依頼文は旧 `GPT/requests/2026-10-09_Claude_Quest開発着手.md`。削除済み・git 履歴のみ）。
 
 ## 1. 採用した方式
 
@@ -38,7 +38,7 @@
 | 2 | Android・OpenXR設定を適用 | Android：IL2CPP／ARM64／最小 API 32／Vulkan のみ。XR Plug-in Management の Android タブに OpenXR を割り当て、Meta Quest 機能グループ、Touch／Touch Plus の入力プロファイル、Meta Quest: Session／Camera (Passthrough) を有効化。**iOS の設定・ビルド対象一覧・縦持ち固定には触れない** | Console の要約。プロジェクト検証（Project Settings > XR Plug-in Management > Project Validation）の Android に赤が残っていないか |
 | ― | File > Build Profiles で **Android に Switch Platform** | ― | ― |
 | 3 | Questシーンを作成 | `Assets/_Project/Scenes/Quest_MR.unity` をコードで組み立てて保存（構成は `QuestSceneBuilder` の冒頭コメント）。ビルド対象一覧には追加しない | シーンが開き、Hierarchy に `XR Origin (Quest)`・`PlatformRig_Quest`・`Battle` がある |
-| 4 | 設定を検証（証拠を保存） | Unity 版・Android モジュール・パッケージ版・Android 設定・XR ローダー・OpenXR 機能・iPhone 経路の回帰・シーン構成を OK/NG で記録 | `Claude/reports/evidence/YYYYMMDD-HHMMSS_Q0_Quest設定検証.txt` の NG が 0 |
+| 4 | 設定を検証（証拠を保存） | Unity 版・Android モジュール・パッケージ版・Android 設定・XR ローダー・OpenXR 機能・iPhone 経路の回帰・シーン構成を OK/NG で記録 | `Claude/evidence/YYYYMMDD-HHMMSS_Q0_Quest設定検証.txt` の NG が 0 |
 | 5 | Android開発ビルド（APK） | Quest シーンだけを指定して `Builds/Android/OrdinalScale_Quest_dev.apk` を作る（Unity 既定のデバッグ鍵）。**ビルドの間だけ画面の向きを Landscape Left にし、終わったら（失敗しても）元の Portrait に戻す**（2-5） | `…_Q0_Androidビルド.txt` の「ビルド結果」と「ビルド後の画面の向き（元の値に復元）」が OK |
 
 コマンドラインでビルドする場合（2〜3 を済ませた後。Mac の例）：
@@ -83,7 +83,7 @@ echo $?   # 0 = 成功
 | 6 | 別の振り | 右へ素早く払い、**0.3秒ほど止めてから**（押したまま）左へ素早く払う。または一度離して押し直して払う | hits 2・swings 2 | `命中 振り#1`、`命中 振り#2` |
 | 7 | しきい値の調整 | 再生中に `Assets/_Project/Settings/SwordTuning.asset` の `Swing Start Speed` を 3.0 にし、3と同じ速さで払う | 以前は命中した速さで slow contact になる | `剣の調整値…を変更: start=3m/s …`（変更時に回数は初期化）。確認後 1.5 に戻す |
 
-結果は `Claude/reports/evidence/README.md` の Q1 記録表に書き、Console の `[OrdinalScale][Q1]` 行を `Q1_editor_log.txt` として保存する。
+結果は `Claude/evidence/README.md` の Q1 記録表に書き、Console の `[OrdinalScale][Q1]` 行を `Q1_editor_log.txt` として保存する。
 ここでの合否は **Editor の代替操作での区別**の確認で、Quest のコントローラでの「斬った／押し当てた」の感覚やしきい値の妥当性は確認できない（5章）。
 
 #### Q2 の確認：HP・撃破・終了／再挑戦（E3・E4）
@@ -103,7 +103,7 @@ echo $?   # 0 = 成功
 | Q2-7 | 終了（Editor） | 撃破後に「終了 / Quit」を押す | `終了要求を受け付けました（Editor ではアプリを閉じない…）`。右上に `QUIT REQUESTED`、中央に `Quit requested …`。再生は止まらない。もう一度押してもログは増えない |
 | Q2-8 | 撃破前は2択が出ない | 再生直後（撃破前） | 中央の2択は出ない |
 
-結果は `Claude/reports/evidence/README.md` の Q2 記録表に書き、Console の `[OrdinalScale][Q2]` 行を `Q2_editor_log.txt` として保存する。**Quest 実機での表示（HP バー・VICTORY の文字）、`Application.Quit` でアプリが閉じるか、ヘッドセット内からの2択の操作は未確認**（2択のコントローラ操作は Q4）。
+結果は `Claude/evidence/README.md` の Q2 記録表に書き、Console の `[OrdinalScale][Q2]` 行を `Q2_editor_log.txt` として保存する。**Quest 実機での表示（HP バー・VICTORY の文字）、`Application.Quit` でアプリが閉じるか、ヘッドセット内からの2択の操作は未確認**（2択のコントローラ操作は Q4）。
 
 #### Q3 の確認：敵の移動・反撃、プレイヤーの敗北（Q-3・Q-5）
 
@@ -119,7 +119,7 @@ Q3 の変更を取り込んだら**メニュー3でシーンを作り直し**、
 | Q3-6 | 勝利から再挑戦 | 「再挑戦 / Retry」 | プレイヤーHP も 5/5 に戻る（前のラウンドの被弾を持ち越さない） |
 | Q3-7 | 敗北から終了 | Q3-3 の後に「終了 / Quit」 | `終了要求を受け付けました…`、`QUIT REQUESTED`。再生は止まらない |
 
-結果は `Claude/reports/evidence/README.md` の Q3 記録表に書き、Console の `[OrdinalScale][Q3]` 行を `Q3_editor_log.txt` として保存する。**Quest 実機での敵の動き・安全範囲・回避・攻撃の予告の見え方は未確認**。
+結果は `Claude/evidence/README.md` の Q3 記録表に書き、Console の `[OrdinalScale][Q3]` 行を `Q3_editor_log.txt` として保存する。**Quest 実機での敵の動き・安全範囲・回避・攻撃の予告の見え方は未確認**。
 
 #### Q4 の確認：ヘッドセット内の2択と Quest 入力の統合（E2・E4・Q-5）
 
@@ -137,7 +137,7 @@ Quest では同じパネルを**剣先（右コントローラの向き）で指
 
 ### 2-4. コミットしてよいもの・いけないもの
 
-- コミットする：`Packages/manifest.json`・`Packages/packages-lock.json`、`ProjectSettings/*.asset`、`Assets/XR/` 配下（OpenXR の設定アセットを含む）、`Assets/_Project/Scenes/Quest_MR.unity`、新しく生成された `.meta`、`Claude/reports/evidence/` の検証・ビルドのテキスト。
+- コミットする：`Packages/manifest.json`・`Packages/packages-lock.json`、`ProjectSettings/*.asset`、`Assets/XR/` 配下（OpenXR の設定アセットを含む）、`Assets/_Project/Scenes/Quest_MR.unity`、新しく生成された `.meta`、`Claude/evidence/` の検証・ビルドのテキスト。
 - コミットしない：`Builds/`（APK）、キーストア、`Assets/LocalLicensed/`（Fab 原本。`.gitignore` 済み）、`UserSettings/`。
 
 ### 2-5. 画面の向き（iPhone の縦持ちと Quest の Landscape Left）

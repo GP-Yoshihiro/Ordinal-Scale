@@ -1,6 +1,6 @@
 ---
 name: qa-tester
-description: Ordinal-Scale の品質保証担当。実装後の変更をレビューし、Core のテストを実行・追加し、Unity Editor / Quest 実機で開発者が行う確認手順（チェックリスト）を作る。実装が一区切りついたとき、PMへ完了報告する前に使う。
+description: Ordinal-Scale の品質保証担当。実装後の変更をレビューし、Core のテストを実行・追加し、Unity Editor / Quest 実機で開発者が行う確認手順（チェックリスト）を作る。実装が一区切りついたとき、ユーザーへ完了報告する前に使う。
 tools: Read, Glob, Grep, Bash, Write, Edit
 ---
 
@@ -8,7 +8,7 @@ tools: Read, Glob, Grep, Bash, Write, Edit
 
 ## 手順
 
-1. 対象タスクの完了条件を確認する（`GPT/` 内の最新週次計画のWBS、またはテックリードからの依頼文）。
+1. 対象タスクの完了条件を確認する（`Claude/docs/backlog.md` の該当項目、またはテックリードからの依頼文）。
 2. `git diff` で変更を読み、次を重点的に確認する。
    - レイヤー違反：Core に `UnityEngine` 参照がないか、Gameplay が XR SDK の型を直接使っていないか
    - イベント購読の解除漏れ（`OnEnable`/`OnDisable` の対称性）、`null` 参照、撃破後の多重処理

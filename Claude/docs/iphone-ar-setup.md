@@ -1,6 +1,6 @@
 # iPhone AR 先行検証：MacBook＋iPhone 作業手順（順序1〜3／S1・S2）
 
-対象：開発者がMacBook（M2 / 8GB）とiPhone 15 Proで行う作業。GPTの[実行計画](../../GPT/plans/2026-09-29_iPhone_AR先行検証.md)の**順序1（共通プロジェクトのEditor確認）**、**順序2（iOSビルドと実機での初回起動＝S1）**、**順序3（床への敵の配置＝S2）**をカバーする。**S2（パート5）は S1 に合格してから行う。**
+対象：開発者がMacBook（M2 / 8GB）とiPhone 15 Proで行う作業。旧 PM の実行計画（`GPT/plans/2026-09-29_iPhone_AR先行検証.md`。削除済み・git 履歴のみ）の**順序1（共通プロジェクトのEditor確認）**、**順序2（iOSビルドと実機での初回起動＝S1）**、**順序3（床への敵の配置＝S2）**をカバーする。**S2（パート5）は S1 に合格してから行う。**
 
 - 今週は **Mac 1台で完結** させる。Unity `6000.5.10f1`・iOS Build Support・Xcode `26.1.1` がすでにMacに入っているため、Windows機への同じ版の導入は来週以降でよい。
 - クラウド側のClaudeはUnityもiPhoneも動かせない。以下の「確認」はすべて**開発者が実行して初めて確認済み**になる。
@@ -122,7 +122,7 @@ Edit > Project Settings > **XR Plug-in Management** → **iOSタブ（iPhoneの�
 1. メニュー **OrdinalScale > iOS AR > 1. Player設定を適用**
    Bundle ID（`com.gpyoshihiro.ordinalscale`）、カメラ使用目的の文言、縦画面固定、ビルド対象シーンの登録を行う。
 2. メニュー **OrdinalScale > iOS AR > 2. 設定を検証（証拠を保存）**
-   Console に `[OK]` / `[NG]` の一覧が出て、`Claude/reports/evidence/` にテキストで保存される（クリップボードにもコピー）。
+   Console に `[OK]` / `[NG]` の一覧が出て、`Claude/evidence/` にテキストで保存される（クリップボードにもコピー）。
    **NG が 0 件になるまで**直して再実行する。よくある NG と直し方：
 
 | NG の項目 | 直し方 |
@@ -138,7 +138,7 @@ Edit > Project Settings > **XR Plug-in Management** → **iOSタブ（iPhoneの�
 
 1. メモリ確保のため、他のアプリを閉じる。
 2. メニュー **OrdinalScale > iOS AR > 3. iOS開発ビルドを出力（Xcodeプロジェクト）**
-   `OrdinalScale/Builds/iOS/` に出力される（初回10〜20分）。結果は `Claude/reports/evidence/` に保存され、成功すると Finder が開く。
+   `OrdinalScale/Builds/iOS/` に出力される（初回10〜20分）。結果は `Claude/evidence/` に保存され、成功すると Finder が開く。
 3. 失敗したら Console の最初の赤いエラーを控える（Unity のログ全体は `~/Library/Logs/Unity/Editor.log`）。
 
 ---
@@ -199,14 +199,14 @@ Edit > Project Settings > **XR Plug-in Management** → **iOSタブ（iPhoneの�
 
 ## パート4：証拠を残してコミットする
 
-1. iPhone のスクリーンショット・画面収録を AirDrop で Mac に送り、`Claude/reports/evidence/` に次の名前で置く（動画は容量が大きいので **30MB を超えるものはリポジトリに入れず**、置き場所だけを記録）。
+1. iPhone のスクリーンショット・画面収録を AirDrop で Mac に送り、`Claude/evidence/` に次の名前で置く（動画は容量が大きいので **30MB を超えるものはリポジトリに入れず**、置き場所だけを記録）。
    - `S1_ok_tracking.png`、`S1_denied_camera.png`、`S1_initializing.png`、`S1_no_plane.png`、`S1_planes.mov`（任意）
-2. [evidence/README.md](../reports/evidence/README.md) の **S1記録表** に結果を書き込む。
+2. [evidence/README.md](../evidence/README.md) の **S1記録表** に結果を書き込む。
 3. Unity が作ったファイルもまとめてコミットする。
 
 ```bash
 cd ~/dev/Ordinal-Scale
-git add OrdinalScale/Assets OrdinalScale/Packages OrdinalScale/ProjectSettings Claude/reports/evidence
+git add OrdinalScale/Assets OrdinalScale/Packages OrdinalScale/ProjectSettings Claude/evidence
 git status   # Library/ や Builds/ が含まれていないことを確認
 git commit -m "S1: iPhone AR 初回起動の確認結果と Unity 生成ファイルを追加"
 git push origin claude/awesome-knuth-jx7l51
@@ -218,7 +218,7 @@ push 後に Claude に「S1 の証拠を push した」と伝える。Claude が
 
 ## パート5：S2 敵の仮モデルを床に置く（順序3。**S1 合格後**）
 
-S2 の完了条件（GPT 設計案）：検出した水平面を選ぶと敵の仮モデル1体が置かれ、未検出時には誤って配置されない。
+S2 の完了条件（旧 PM の設計案）：検出した水平面を選ぶと敵の仮モデル1体が置かれ、未検出時には誤って配置されない。
 クラウドの Claude は Unity・iPhone を動かせないため、以下はすべて**未検証**の手順。詰まったら Console / Xcode のログ全文を Claude に渡す。
 
 ### 5-1. 最新のコードを取り込む
@@ -246,7 +246,7 @@ Unity に戻ると再コンパイルが走る。Console に赤いエラーが無
 | 壁（Cube の側面）をクリック | `Blocked TargetNotHorizontal`。敵は動かない |
 | 敵のカプセルをクリック | 敵の後ろの床に当たれば `Moved`、何も無ければ `TargetNotOnPlane`（敵自身には置かれない） |
 
-5. Game ビューのスクリーンショットを `Claude/reports/evidence/S2_editor.png` として保存。
+5. Game ビューのスクリーンショットを `Claude/evidence/S2_editor.png` として保存。
 
 ### 5-3. iPhone 用シーンに部品を足す（約10分）
 
@@ -277,7 +277,7 @@ Xcode 下部のコンソールに `[OrdinalScale][S2]` で始まる行が出る�
 
 ### 5-5. 記録してコミット
 
-[evidence/README.md](../reports/evidence/README.md) の **S2 記録表** に結果を書き、パート4と同じ手順でコミット・push する。
+[evidence/README.md](../evidence/README.md) の **S2 記録表** に結果を書き、パート4と同じ手順でコミット・push する。
 
 ---
 
@@ -294,4 +294,4 @@ Xcode 下部のコンソールに `[OrdinalScale][S2]` で始まる行が出る�
 | タップしても何も表示されない（S2） | `Pointer` の Screen Pointer Input が無い、または Pointer Camera が空。`EnemyPlacement` に Enemy Placement Controller と Placement Feedback View があるか確認 |
 | 敵が表示されず Console に Shader / Material のエラー（S2） | 仮モデルの色付けが URP で失敗している可能性。エラー全文を Claude に渡す |
 | 検証メニューの Xcode 欄が「取得失敗」 | 既定の開発者ディレクトリが Command Line Tools になっている。メニューは Xcode.app を明示して読むので通常は取得できる。Xcode アプリ自体の署名・実行には影響しない（ターミナルで使う場合は `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` を付ける） |
-| Unity 6000.5.10f1 と Xcode 26.1.1 の組み合わせでビルドできない | 未確認の組み合わせ。エラー全文を Claude に渡す（版の変更はClaudeが判断してPMに報告する） |
+| Unity 6000.5.10f1 と Xcode 26.1.1 の組み合わせでビルドできない | 未確認の組み合わせ。エラー全文を Claude に渡す（版の変更はClaudeが判断してユーザーに報告する） |

@@ -6,7 +6,7 @@
 #
 # 前提：Unity Editor でこのプロジェクトを開いていないこと（バッチ実行は同じプロジェクトを同時に開けない）。
 # Unity は環境変数 UNITY → Unity Hub の既定の場所（6000.5.10f1）の順に探す。
-# 証拠（テスト結果 XML・設定検証とビルドの結果・静的検査）は Claude/reports/evidence/ に保存する。
+# 証拠（テスト結果 XML・設定検証とビルドの結果・静的検査）は Claude/evidence/ に保存する。
 # Unity の全ログは OrdinalScale/Builds/UnityLogs/（.gitignore 済み）に置き、APK と同じく GitHub に入れない。
 
 set -u
@@ -17,7 +17,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PROJECT="$REPO_ROOT/OrdinalScale"
 APK="$PROJECT/Builds/Android/OrdinalScale_Quest_dev.apk"
 LOG_DIR="$PROJECT/Builds/UnityLogs"
-EVIDENCE_DIR="$REPO_ROOT/Claude/reports/evidence"
+EVIDENCE_DIR="$REPO_ROOT/Claude/evidence"
 
 die() { echo "エラー: $*" >&2; exit 1; }
 
@@ -144,4 +144,4 @@ cat "$report"
 
 echo
 echo "準備完了。次は tools/quest/quest_device.sh check → install（手順書 3章）"
-echo "コミットするもの：Claude/reports/evidence/ の今回のファイル、新しくできた .meta（git status で確認）。APK と Builds/ はコミットしない"
+echo "コミットするもの：Claude/evidence/ の今回のファイル、新しくできた .meta（git status で確認）。APK と Builds/ はコミットしない"

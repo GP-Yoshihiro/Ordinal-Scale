@@ -10,10 +10,6 @@
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(git show:*)"
-    ],
-    "deny": [
-      "Edit(GPT/**)",
-      "Write(GPT/**)"
     ]
   },
   "hooks": {
