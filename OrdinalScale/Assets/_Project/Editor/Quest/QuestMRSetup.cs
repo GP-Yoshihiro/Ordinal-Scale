@@ -7,6 +7,7 @@ using UnityEditor.Build.Reporting;
 using UnityEditor.XR.Management;
 using UnityEditor.XR.Management.Metadata;
 using UnityEditor.XR.OpenXR.Features;
+using OrdinalScale.Gameplay.Rendering;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.XR.Management;
@@ -222,6 +223,14 @@ namespace OrdinalScale.EditorTools
             var r = new EvidenceReport("Q0 Quest設定検証");
 
             r.Check("Unity版", Application.unityVersion == ExpectedUnityVersion, $"{Application.unityVersion}（固定版: {ExpectedUnityVersion}）");
+            // Q-7：仮の表示物のメッシュが基本形と同じ寸法か（違うと敵が巨大になり HP バーや接触の表示が埋もれる）
+            foreach (var type in new[] { PrimitiveType.Cube, PrimitiveType.Sphere, PrimitiveType.Capsule, PrimitiveType.Cylinder })
+            {
+                var mesh = PlaceholderMaterial.PrimitiveMeshFor(type);
+                var size = mesh != null ? mesh.bounds.size : Vector3.zero;
+                r.Check($"仮の表示物のメッシュ（{type}）が基本形の寸法", (size - PlaceholderMaterial.PrimitiveSize(type)).sqrMagnitude < 0.0003f,
+                    mesh != null ? $"{mesh.name} {size.ToString("F2")}（期待 {PlaceholderMaterial.PrimitiveSize(type).ToString("F2")}）" : "なし");
+            }
             r.Check("Android Build Support（Unity Hub のモジュール）",
                 BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android),
                 BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android) ? "導入済み" : "未導入（Unity Hub で Android Build Support・OpenJDK・Android SDK & NDK を追加）");

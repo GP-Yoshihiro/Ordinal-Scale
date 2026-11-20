@@ -75,6 +75,7 @@ namespace OrdinalScale.Gameplay.Combat
         private SwingState _lastSwing;
         private StrikeFeedbackView _feedback;
         private Camera _camera;
+        private bool _reportedNoContact;
         // 命中した場所を描くための前フレームの刃（判定器の中の値と同じ扱い：飛び・間隔の空きでは使わない）
         private BladeSample _previousSample;
         private bool _hasPreviousSample;
@@ -287,6 +288,13 @@ namespace OrdinalScale.Gameplay.Combat
                 case StrikeEventKind.RepeatContact:
                     if (hasBody && SwordContact.TryFindContact(_previousSample, hasPrevious, sample, body, _activeTuning, out var contact))
                         _feedback.OnContact(e, contact, body, _camera, now);
+                    else if (!_reportedNoContact)
+                    {
+                        // 実機で球が出ないときの切り分け（Q-7）：接触位置が求まらず表示を呼べなかった
+                        _reportedNoContact = true;
+                        Debug.LogWarning($"[OrdinalScale][Q7] 表示の診断 接触: 接触位置が求まらず球を出せません（hasBody={hasBody} tracked={sample.IsTracked} hasPrevious={hasPrevious}）", this);
+                    }
+
                     break;
             }
         }

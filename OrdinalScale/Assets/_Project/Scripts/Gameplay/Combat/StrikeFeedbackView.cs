@@ -57,6 +57,11 @@ namespace OrdinalScale.Gameplay.Combat
         private readonly List<LogLine> _lines = new List<LogLine>(MaxLogLines + 1);
         private readonly StringBuilder _text = new StringBuilder(256);
 
+        private bool _diagnosed;
+        private bool _reportedNoCamera;
+        private float _diagnoseAt = -1f;
+        private int _diagnoseMarker;
+
         private readonly struct LogLine
         {
             public readonly string Text;
@@ -130,6 +135,17 @@ namespace OrdinalScale.Gameplay.Combat
         {
             if (enemy != null) _root.SetPositionAndRotation(enemy.position, enemy.rotation);
 
+            // 実機で球・線が見えないときの切り分け（Q-7）：最初の接触の0.2秒後に1回だけ状態をログに出す
+            if (_diagnoseAt > 0f && now >= _diagnoseAt)
+            {
+                _diagnoseAt = -1f;
+                Debug.Log($"[OrdinalScale][Q7] 表示の診断 接触: {PlaceholderMaterial.DescribeCamera(camera)} | " +
+                          $"root parent={(_root.parent != null ? _root.parent.name : "なし")} pos={_root.position.ToString("F2")} lossyScale={_root.lossyScale.ToString("F3")} | " +
+                          $"{PlaceholderMaterial.Describe(_markers[_diagnoseMarker].GetComponent<Renderer>(), camera)} | " +
+                          $"slash points={_slash.positionCount} width={_slash.widthMultiplier:0.000} {PlaceholderMaterial.Describe(_slash, camera)} | " +
+                          $"{PlaceholderMaterial.Describe(_log.GetComponent<Renderer>(), camera)}");
+            }
+
             for (var i = 0; i < MarkerCount; i++)
             {
                 if (!_markers[i].gameObject.activeSelf) continue;
@@ -168,7 +184,13 @@ namespace OrdinalScale.Gameplay.Combat
         /// <summary>命中・ゆっくり接触・同じ振りで再接触。contact は刃が体に届いた位置。</summary>
         public void OnContact(in StrikeEvent e, in BladeAxisPoints contact, in BodyCapsule body, Camera camera, float now)
         {
-            if (camera == null) return;
+            if (camera == null)
+            {
+                if (!_reportedNoCamera) Debug.LogWarning("[OrdinalScale][Q7] 表示の診断 接触: カメラが見つからないため球と剣筋を出せません（Camera.main が null）");
+                _reportedNoCamera = true;
+                return;
+            }
+
             var point = OnFrontSurface(new Vector3(contact.BladeX, contact.BladeY, contact.BladeZ), body, camera.transform.position);
             var color = e.Kind == StrikeEventKind.Hit ? _hitColor : e.Kind == StrikeEventKind.SlowContact ? _slowColor : _repeatColor;
             ShowMarker(point, color, now);
@@ -250,6 +272,12 @@ namespace OrdinalScale.Gameplay.Combat
             _markerMaterials[i].color = color;
             _markerUntil[i] = now + _markerSeconds;
             _markers[i].gameObject.SetActive(true);
+            if (!_diagnosed)
+            {
+                _diagnosed = true;
+                _diagnoseAt = now + 0.2f;
+                _diagnoseMarker = i;
+            }
         }
 
         private void AddPathPoint(Vector3 worldPoint)

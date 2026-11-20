@@ -39,6 +39,8 @@ namespace OrdinalScale.Gameplay.Battle
         private float _playerRatio = 1f;
         private Vector3 _victoryAnchor;
         private Camera _camera;
+        // 実機で HP バーが見えないときの切り分け（Q-7）：戦闘開始の2秒後に1回だけ状態をログに出す
+        private float _diagnoseAt = -1f;
 
         private void Awake()
         {
@@ -87,6 +89,7 @@ namespace OrdinalScale.Gameplay.Battle
             _target = enemy;
             _targetHeight = bodyHeight;
             _barRoot.gameObject.SetActive(enemy != null);
+            if (enemy != null) _diagnoseAt = Time.time + 2f;
         }
 
         public void SetHealth(int current, int max)
@@ -139,6 +142,16 @@ namespace OrdinalScale.Gameplay.Battle
         private void LateUpdate()
         {
             if (_camera == null) _camera = Camera.main;
+            if (_diagnoseAt > 0f && Time.time >= _diagnoseAt)
+            {
+                _diagnoseAt = -1f;
+                Debug.Log($"[OrdinalScale][Q7] 表示の診断 HPバー: {PlaceholderMaterial.DescribeCamera(_camera)} | " +
+                          $"root active={_barRoot.gameObject.activeInHierarchy} pos={_barRoot.position.ToString("F2")} target={(_target != null ? _target.name + " " + _target.position.ToString("F2") : "なし")} | " +
+                          $"{PlaceholderMaterial.Describe(_barRoot.GetChild(0).GetComponent<Renderer>(), _camera)} | " +
+                          $"{PlaceholderMaterial.Describe(_fill.GetComponent<Renderer>(), _camera)} | " +
+                          $"比較 敵 {(_target != null ? PlaceholderMaterial.Describe(_target.GetComponentInChildren<Renderer>(), _camera) : "-")}", this);
+            }
+
             if (_camera == null) return;
             var cam = _camera.transform.position;
 
