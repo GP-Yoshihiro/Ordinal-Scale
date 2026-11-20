@@ -3,7 +3,7 @@ using UnityEngine;
 namespace OrdinalScale.Gameplay.Rendering
 {
     /// <summary>
-    /// 実行時に CreatePrimitive で作る仮の表示物（敵・刃・HP バー・予告・選択パネル）の共通マテリアル。
+    /// 実行時に CreateShape で作る仮の表示物（敵・刃・HP バー・予告・選択パネル）の共通マテリアル。
     /// CreatePrimitive が付ける既定マテリアルは Editor では URP/Lit だが、プレイヤーでは URP のシェーダーを
     /// どのアセットも参照していないとビルドから外れ、マゼンタ（エラー表示）になる（Q5 段階 A で確認）。
     /// そこで Resources に置いた URP/Lit のマテリアル（Editor ツールが作る）を元にし、ビルドに必ず入るようにする。
@@ -45,6 +45,40 @@ namespace OrdinalScale.Gameplay.Rendering
             var material = renderer.material;
             material.color = color;
             return material;
+        }
+
+        private static readonly Mesh[] s_Meshes = new Mesh[6];
+
+        /// <summary>
+        /// GameObject.CreatePrimitive と同じ形の表示物を、コライダーを付けずに作る（MeshFilter と MeshRenderer だけ）。
+        /// CreatePrimitive は物理モジュールがビルドから外れた実機で SphereCollider／CapsuleCollider を付けられず、
+        /// 毎回エラーを出していた（Q5 実機ログ、F5）。剣の命中も選択も物理を使わないので、当たり判定は要らない。
+        /// マテリアルは呼び出し側で Apply する。
+        /// </summary>
+        public static GameObject CreateShape(PrimitiveType type, string name)
+        {
+            var go = new GameObject(name);
+            go.AddComponent<MeshFilter>().sharedMesh = PrimitiveMesh(type);
+            go.AddComponent<MeshRenderer>();
+            return go;
+        }
+
+        private static Mesh PrimitiveMesh(PrimitiveType type)
+        {
+            var index = (int)type;
+            if (s_Meshes[index] != null) return s_Meshes[index];
+
+            // 組み込みリソースのメッシュ（Cube.fbx など）。読めなければ CreatePrimitive から1回だけ借りる
+            var mesh = Resources.GetBuiltinResource<Mesh>(type + ".fbx");
+            if (mesh == null)
+            {
+                var temp = GameObject.CreatePrimitive(type);
+                mesh = temp.GetComponent<MeshFilter>().sharedMesh;
+                Object.Destroy(temp);
+            }
+
+            s_Meshes[index] = mesh;
+            return mesh;
         }
     }
 }

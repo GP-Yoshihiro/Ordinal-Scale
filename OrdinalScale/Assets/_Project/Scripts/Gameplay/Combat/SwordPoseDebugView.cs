@@ -110,11 +110,9 @@ namespace OrdinalScale.Gameplay.Combat
 
         private Transform CreateBladeVisual()
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            go.name = "BladeDebug";
-            go.transform.SetParent(transform, false);
             // 表示専用。命中判定は Core の掃引で行うので、物理コライダーは持たせない
-            Destroy(go.GetComponent<Collider>());
+            var go = PlaceholderMaterial.CreateShape(PrimitiveType.Cylinder, "BladeDebug");
+            go.transform.SetParent(transform, false);
             _bladeMaterial = PlaceholderMaterial.Apply(go.GetComponent<Renderer>(), bladeColor);
 
             go.SetActive(false);

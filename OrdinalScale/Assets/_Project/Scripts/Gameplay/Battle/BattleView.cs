@@ -53,11 +53,9 @@ namespace OrdinalScale.Gameplay.Battle
             _barRoot.gameObject.SetActive(false);
 
             // 攻撃の予告の印（Q3）
-            var warning = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            warning.name = "AttackWarning";
+            var warning = PlaceholderMaterial.CreateShape(PrimitiveType.Sphere, "AttackWarning");
             warning.transform.SetParent(transform, false);
             warning.transform.localScale = Vector3.one * 0.15f;
-            Destroy(warning.GetComponent<Collider>());
             PlaceholderMaterial.Apply(warning.GetComponent<Renderer>(), warningColor);
             _warning = warning.transform;
             warning.SetActive(false);
@@ -177,13 +175,11 @@ namespace OrdinalScale.Gameplay.Battle
 
         private static Transform CreateQuad(string name, Transform parent, Color color, Vector3 scale, Vector3 localPosition)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = name;
+            // 表示専用。剣の判定は物理を使わないので、当たり判定は持たせない
+            var go = PlaceholderMaterial.CreateShape(PrimitiveType.Cube, name);
             go.transform.SetParent(parent, false);
             go.transform.localScale = scale;
             go.transform.localPosition = localPosition;
-            // 表示専用。剣の判定は物理を使わないが、余計な当たり判定は持たせない
-            Destroy(go.GetComponent<Collider>());
             PlaceholderMaterial.Apply(go.GetComponent<Renderer>(), color);
             return go.transform;
         }

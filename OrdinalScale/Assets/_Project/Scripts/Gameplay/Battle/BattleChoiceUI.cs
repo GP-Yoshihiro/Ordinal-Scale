@@ -43,7 +43,7 @@ namespace OrdinalScale.Gameplay.Battle
         private readonly Material[] _panelMaterials = new Material[2];
         private Transform _root;
         private Transform _reticle;
-        private TextMesh _header;
+        private readonly TextMesh[] _labels = new TextMesh[2];
         private int _hover = -1;
 
         /// <summary>今選べるか（表示中・待ち時間が過ぎた・まだ選んでいない）。画面ボタンの有効・無効に使う。</summary>
@@ -89,6 +89,7 @@ namespace OrdinalScale.Gameplay.Battle
                 return;
             }
 
+            FitLabels();
             if (pointer == null) return;
 
             _hover = HitIndex(pointer.PointerRay, out var hoverPoint);
@@ -119,7 +120,6 @@ namespace OrdinalScale.Gameplay.Battle
             var center = head.position + forward * distance + Vector3.down * belowEye;
 
             _root.SetPositionAndRotation(center, Quaternion.LookRotation(forward, Vector3.up));
-            _header.text = victory ? "VICTORY" : "DEFEAT";
             for (var i = 0; i < 2; i++)
             {
                 var offset = (i == QuitIndex ? -0.5f : 0.5f) * spacing;
@@ -175,35 +175,49 @@ namespace OrdinalScale.Gameplay.Battle
             if (_hover >= 0) _reticle.position = hoverPoint;
         }
 
+        /// <summary>
+        /// 文字をパネルの内側（幅・高さの8割）に収まる大きさへ縮める。Q5 の実機で「再挑戦」が枠からはみ出した（F1）。
+        /// 日本語は代わりのフォントで描かれ、文字の実寸は機種と描画の後でないと分からないので、表示中に毎回確かめる。
+        /// </summary>
+        private void FitLabels()
+        {
+            for (var i = 0; i < 2; i++)
+            {
+                var label = _labels[i];
+                if (label == null) continue;
+                var size = label.GetComponent<MeshRenderer>().localBounds.size;
+                if (size.x <= 1e-5f || size.y <= 1e-5f) continue;
+                var fit = Mathf.Min(1f, panelWidth * 0.8f / size.x, panelHeight * 0.8f / size.y);
+                label.transform.localScale = Vector3.one * fit;
+            }
+        }
+
         private void Build()
         {
             _root = new GameObject("ChoicePanels").transform;
             _root.SetParent(transform, false);
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
-            _header = CreateLabel("Header", _root, font, new Vector3(0f, panelHeight * 0.5f + 0.09f, 0f), 0.006f);
+            // 勝敗の文字は BattleView が敵の上に出すので、パネルには見出しを付けない（Q5 で白い VICTORY が重なって見えた。F2）
             for (var i = 0; i < 2; i++)
             {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                go.name = i == QuitIndex ? "QuitPanel" : "RetryPanel";
+                // 選択は Core の ChoicePanel で計算するので物理コライダーは使わない
+                var go = PlaceholderMaterial.CreateShape(PrimitiveType.Cube, i == QuitIndex ? "QuitPanel" : "RetryPanel");
                 go.transform.SetParent(_root, false);
                 go.transform.localPosition = new Vector3((i == QuitIndex ? -0.5f : 0.5f) * spacing, 0f, 0f);
                 go.transform.localScale = new Vector3(panelWidth, panelHeight, 0.01f);
-                // 選択は Core の ChoicePanel で計算するので物理コライダーは使わない
-                Destroy(go.GetComponent<Collider>());
                 _panelMaterials[i] = PlaceholderMaterial.Apply(go.GetComponent<Renderer>(), Color.white);
                 _panelTransforms[i] = go.transform;
 
                 // 日本語が出ない場合に備え英字を併記（URP でのレガシーフォントの表示は未確認）
                 var label = CreateLabel("Label", _root, font, go.transform.localPosition + new Vector3(0f, 0f, -0.012f), 0.0045f);
                 label.text = i == QuitIndex ? "QUIT\n終了" : "RETRY\n再挑戦";
+                _labels[i] = label;
             }
 
-            var reticle = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            reticle.name = "Reticle";
+            var reticle = PlaceholderMaterial.CreateShape(PrimitiveType.Sphere, "Reticle");
             reticle.transform.SetParent(transform, false);
             reticle.transform.localScale = Vector3.one * 0.025f;
-            Destroy(reticle.GetComponent<Collider>());
             PlaceholderMaterial.Apply(reticle.GetComponent<Renderer>(), Color.white);
             _reticle = reticle.transform;
             reticle.SetActive(false);
