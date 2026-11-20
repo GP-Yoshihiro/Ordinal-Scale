@@ -91,7 +91,7 @@ namespace OrdinalScale.EditorTools
         public static void CreateScene()
         {
             var exists = AssetDatabase.LoadAssetAtPath<SceneAsset>(QuestSceneBuilder.ScenePath) != null;
-            if (exists && !EditorUtility.DisplayDialog("OrdinalScale",
+            if (exists && !Application.isBatchMode && !EditorUtility.DisplayDialog("OrdinalScale",
                     $"{QuestSceneBuilder.ScenePath} を作り直しますか？（手で加えた変更は消えます）", "作り直す", "やめる"))
                 return;
 
@@ -191,6 +191,11 @@ namespace OrdinalScale.EditorTools
             r.Info("APKサイズ", File.Exists(ApkPath) ? $"{new FileInfo(ApkPath).Length / (1024f * 1024f):0.0} MB" : "なし");
             r.Info("所要時間", s.totalTime.ToString(@"hh\:mm\:ss"));
             r.Info("エラー／警告", $"{s.totalErrors} / {s.totalWarnings}");
+            // Q5 段階 A：URP のシェーダーが APK に無く、実行時に作る敵・刃がマゼンタになった。入ったことをビルド結果で確かめる
+            var packedPaths = report.packedAssets.SelectMany(p => p.contents).Select(c => c.sourceAssetPath).ToList();
+            var hasUrpLit = packedPaths.Any(path => path.EndsWith("com.unity.render-pipelines.universal/Shaders/Lit.shader", StringComparison.Ordinal));
+            r.Check("URP/Lit シェーダーが APK に入っている（仮の表示物のマテリアル）", hasUrpLit,
+                hasUrpLit ? "あり" : $"なし（ビルドに入ったアセット {packedPaths.Count}件。{QuestSceneBuilder.PlaceholderMaterialPath} を確認）");
             r.Info("シーン", QuestSceneBuilder.ScenePath);
             r.Info("Unity版", Application.unityVersion);
             r.Info("Application ID", PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android));

@@ -1,9 +1,10 @@
+using OrdinalScale.Gameplay.Rendering;
 using UnityEngine;
 
 namespace OrdinalScale.Gameplay.Placement
 {
     /// <summary>
-    /// 敵の仮モデルを実行時に組み立てる。プレハブやマテリアルのアセットを増やさずに
+    /// 敵の仮モデルを実行時に組み立てる。プレハブを増やさずに（マテリアルは共通の PlaceholderMaterial を使う）
     /// Editor・iPhone・Quest で同じ見た目を使うため（S4 で表示設定を調整できる形に置き換える予定）。
     /// 原点は足元。体の当たり判定はカプセル1つだけ（剣の命中条件 C6：体全体が同じ当たり判定）。
     /// </summary>
@@ -48,9 +49,8 @@ namespace OrdinalScale.Gameplay.Placement
 
         private static void SetColor(GameObject go, Color color)
         {
-            // 描画パイプライン既定のマテリアル（URP では Lit）を複製して色だけ変える
-            var r = go.GetComponent<Renderer>();
-            if (r != null) r.material.color = color;
+            // 共通の URP/Lit マテリアルを複製して色だけ変える（ビルドでマゼンタにならないように）
+            PlaceholderMaterial.Apply(go.GetComponent<Renderer>(), color);
         }
     }
 }

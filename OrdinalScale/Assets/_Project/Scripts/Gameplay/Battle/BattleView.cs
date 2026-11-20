@@ -1,3 +1,4 @@
+using OrdinalScale.Gameplay.Rendering;
 using UnityEngine;
 
 namespace OrdinalScale.Gameplay.Battle
@@ -57,8 +58,7 @@ namespace OrdinalScale.Gameplay.Battle
             warning.transform.SetParent(transform, false);
             warning.transform.localScale = Vector3.one * 0.15f;
             Destroy(warning.GetComponent<Collider>());
-            var wr = warning.GetComponent<Renderer>();
-            if (wr != null) wr.material.color = warningColor;
+            PlaceholderMaterial.Apply(warning.GetComponent<Renderer>(), warningColor);
             _warning = warning.transform;
             warning.SetActive(false);
 
@@ -184,8 +184,7 @@ namespace OrdinalScale.Gameplay.Battle
             go.transform.localPosition = localPosition;
             // 表示専用。剣の判定は物理を使わないが、余計な当たり判定は持たせない
             Destroy(go.GetComponent<Collider>());
-            var r = go.GetComponent<Renderer>();
-            if (r != null) r.material.color = color;
+            PlaceholderMaterial.Apply(go.GetComponent<Renderer>(), color);
             return go.transform;
         }
     }

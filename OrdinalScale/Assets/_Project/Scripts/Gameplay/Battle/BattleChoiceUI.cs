@@ -1,5 +1,6 @@
 using OrdinalScale.Core.Combat;
 using OrdinalScale.Platform;
+using OrdinalScale.Gameplay.Rendering;
 using UnityEngine;
 
 namespace OrdinalScale.Gameplay.Battle
@@ -190,7 +191,7 @@ namespace OrdinalScale.Gameplay.Battle
                 go.transform.localScale = new Vector3(panelWidth, panelHeight, 0.01f);
                 // 選択は Core の ChoicePanel で計算するので物理コライダーは使わない
                 Destroy(go.GetComponent<Collider>());
-                _panelMaterials[i] = go.GetComponent<Renderer>().material;
+                _panelMaterials[i] = PlaceholderMaterial.Apply(go.GetComponent<Renderer>(), Color.white);
                 _panelTransforms[i] = go.transform;
 
                 // 日本語が出ない場合に備え英字を併記（URP でのレガシーフォントの表示は未確認）
@@ -203,7 +204,7 @@ namespace OrdinalScale.Gameplay.Battle
             reticle.transform.SetParent(transform, false);
             reticle.transform.localScale = Vector3.one * 0.025f;
             Destroy(reticle.GetComponent<Collider>());
-            reticle.GetComponent<Renderer>().material.color = Color.white;
+            PlaceholderMaterial.Apply(reticle.GetComponent<Renderer>(), Color.white);
             _reticle = reticle.transform;
             reticle.SetActive(false);
 

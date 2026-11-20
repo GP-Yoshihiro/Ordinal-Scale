@@ -1,5 +1,6 @@
 using OrdinalScale.Core.Combat;
 using OrdinalScale.Platform;
+using OrdinalScale.Gameplay.Rendering;
 using UnityEngine;
 
 namespace OrdinalScale.Gameplay.Combat
@@ -114,12 +115,7 @@ namespace OrdinalScale.Gameplay.Combat
             go.transform.SetParent(transform, false);
             // 表示専用。命中判定は Core の掃引で行うので、物理コライダーは持たせない
             Destroy(go.GetComponent<Collider>());
-            var r = go.GetComponent<Renderer>();
-            if (r != null)
-            {
-                _bladeMaterial = r.material;
-                _bladeMaterial.color = bladeColor;
-            }
+            _bladeMaterial = PlaceholderMaterial.Apply(go.GetComponent<Renderer>(), bladeColor);
 
             go.SetActive(false);
             return go.transform;
