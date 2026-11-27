@@ -1,0 +1,46 @@
+Unity Editor version:    6000.5.10f1 (3bd4f66ad299)
+Branch:                  6000.5/staging
+Build type:              Release
+Batch mode:              YES
+macOS version:           Version 26.6.2 (Build 25G83)
+Darwin version:          25.6.0
+Architecture:            arm64
+Running under Rosetta:   NO
+Available memory:        8192 MB
+Date:                    2026-10-10T04:21:16Z
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-macbook" at "2026-10-10T04:21:16.897359Z"
+Launching external process: /Applications/Unity/Hub/Editor/6000.5.10f1/Unity.app/Contents/Helpers/PackageManager/Server/UnityPackageManager
+
+COMMAND LINE ARGUMENTS:
+/Applications/Unity/Hub/Editor/6000.5.10f1/Unity.app/Contents/MacOS/Unity
+-batchmode
+-projectPath
+/Users/macbook/dev/Ordinal-Scale/OrdinalScale
+-buildTarget
+Android
+-executeMethod
+OrdinalScale.EditorTools.QuestMRSetup.BuildApkFromCommandLine
+-logFile
+/Users/macbook/dev/Ordinal-Scale/Claude/reports/evidence/20261010_Q4fix_Android_Build.log
+Successfully changed project path to: /Users/macbook/dev/Ordinal-Scale/OrdinalScale
+/Users/macbook/dev/Ordinal-Scale/OrdinalScale
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              933350399a7f4e0d8a858575ec5806ac
+  Correlation Id:          32ecb2db6e6c10094ed830723cd94895
+  External correlation Id: 601574464981057006
+  Machine Id:              7MaujbUYYNV2eB0T7Vp8/aPY3lw=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-macbook" (connect: 0.00s, validation: 0.00s, handshake: 0.61s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-macbook-notifications" at "2026-10-10T04:21:17.514628Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 15669565082303-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.64s
+[Package Manager] Server process was shutdown

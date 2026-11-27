@@ -1149,7 +1149,7 @@ MonoBehaviour:
   - {fileID: -1914182885553550475}
   - {fileID: 8909503608720177830}
   customLoaderName: 
-  m_renderMode: 1
+  m_renderMode: 0
   m_latencyOptimization: 0
   m_autoColorSubmissionMode: 1
   m_colorSubmissionModes:

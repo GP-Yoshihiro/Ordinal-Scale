@@ -24,7 +24,7 @@ namespace OrdinalScale.EditorTools
     ///   AR Session                       … ARSession（OpenXR: Meta のセッション）
     ///   XR Origin (Quest)                … XROrigin（追跡原点 Floor）
     ///     Camera Offset
-    ///       Main Camera                  … 背景 = 単色・透明（パススルー）、TrackedPoseDriver、ARCameraManager（有効でパススルー）
+    ///       Main Camera                  … 背景 = 単色・透明（パススルー）、TrackedPoseDriver、ARCameraManager
     ///   Directional Light
     ///   PlatformRig_Quest                … PlatformRig ＋ XRRuntimeSwitch
     ///     Spatial                        … XRHeadSpatialProvider（XR・Editor 共通）
@@ -75,6 +75,8 @@ namespace OrdinalScale.EditorTools
             // パススルーはカメラ出力の後ろに合成されるため、背景は単色・アルファ0にする（Unity OpenXR: Meta の要件）
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0f, 0f, 0f, 0f);
+            // Quest のMRでは透明背景を優先する。HDR合成による眼間表示差も避ける。
+            camera.allowHDR = false;
             camera.nearClipPlane = 0.05f;
             camera.farClipPlane = 50f;
             cameraGo.AddComponent<AudioListener>();
@@ -150,6 +152,7 @@ namespace OrdinalScale.EditorTools
             SetObject(hitDetector, "placement", placement);
             SetObject(hitDetector, "bladeView", swordView);
             SetObject(hitDetector, "tuning", EnsureTuningAsset());
+            SetBool(hitDetector, "showHud", false);
 
             // Q2：有効な命中を敵の HP へ接続し、撃破・勝利表示・「終了」「再挑戦」を通す
             var battleView = battleGo.AddComponent<BattleView>();
@@ -159,6 +162,7 @@ namespace OrdinalScale.EditorTools
             SetObject(battle, "view", battleView);
             // Q3：敵がプレイヤーの頭の位置へ近づくために使う
             SetObject(battle, "rig", rig);
+            SetBool(battle, "showHud", false);
 
             // Q4：決着後の「終了」「再挑戦」をヘッドセット内のパネルで選ぶ
             var choiceUi = battleGo.AddComponent<BattleChoiceUI>();
@@ -215,6 +219,20 @@ namespace OrdinalScale.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        private static void SetBool(Object target, string field, bool value)
+        {
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty(field);
+            if (prop == null || prop.propertyType != SerializedPropertyType.Boolean)
+            {
+                Debug.LogError($"[OrdinalScale] {target.GetType().Name}.{field} が Boolean として見つかりません。");
+                return;
+            }
+
+            prop.boolValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         /// <summary>シーンの必須構成を確かめる（検証メニューから呼ぶ）。開いていなければ追加で開いて閉じる。</summary>
         public static void Inspect(EvidenceReport r)
         {
@@ -255,8 +273,8 @@ namespace OrdinalScale.EditorTools
                     origin != null ? origin.RequestedTrackingOriginMode.ToString() : "なし");
 
                 var cam = origin != null ? origin.Camera : null;
-                r.Check("カメラ背景（単色・アルファ0）", cam != null && cam.clearFlags == CameraClearFlags.SolidColor && cam.backgroundColor.a == 0f,
-                    cam != null ? $"{cam.clearFlags} alpha={cam.backgroundColor.a}" : "カメラなし");
+                r.Check("カメラ背景（単色・アルファ0・HDR無効）", cam != null && cam.clearFlags == CameraClearFlags.SolidColor && cam.backgroundColor.a == 0f && !cam.allowHDR,
+                    cam != null ? $"{cam.clearFlags} alpha={cam.backgroundColor.a} HDR={cam.allowHDR}" : "カメラなし");
                 r.Check("ARCameraManager（パススルー）", cam != null && cam.GetComponent<ARCameraManager>() != null,
                     cam != null && cam.GetComponent<ARCameraManager>() != null ? "あり" : "なし");
                 r.Check("TrackedPoseDriver（頭部）", cam != null && cam.GetComponent<InputTrackedPoseDriver>() != null,
@@ -270,11 +288,15 @@ namespace OrdinalScale.EditorTools
 
                 // Q1：命中判定の接続と調整値（値は仮。受入時に固定して記録する）
                 var tuningAsset = hitDetector != null ? new SerializedObject(hitDetector).FindProperty("tuning")?.objectReferenceValue as SwordTuningAsset : null;
+                var hitHud = hitDetector != null ? new SerializedObject(hitDetector).FindProperty("showHud")?.boolValue : null;
+                r.Check("Quest用IMGUI剣HUDを非表示", hitHud == false, hitHud == false ? "非表示（詳細はlogcat）" : hitHud == true ? "表示" : "設定なし");
                 r.Check("剣の命中判定（SwordHitDetector）", hitDetector != null, hitDetector != null ? "あり" : "なし（メニュー3でシーンを作り直す）");
                 var battleHits = battle != null ? new SerializedObject(battle).FindProperty("hitsToDefeat") : null;
                 r.Check("戦闘の進行（BattleController：HP・撃破・終了／再挑戦）", battle != null && battle.GetComponent<BattleView>() != null,
                     battle != null ? $"あり（撃破に必要な有効命中 {(battleHits != null ? battleHits.intValue.ToString() : "?")}・試遊で調整する値）" : "なし（メニュー3でシーンを作り直す）");
                 var battleSo = battle != null ? new SerializedObject(battle) : null;
+                var battleHud = battleSo != null ? battleSo.FindProperty("showHud")?.boolValue : null;
+                r.Check("Quest用IMGUI戦闘HUDを非表示", battleHud == false, battleHud == false ? "非表示（決着後のワールド空間UIは維持）" : battleHud == true ? "表示" : "設定なし");
                 var battleRig = battleSo != null ? battleSo.FindProperty("rig") : null;
                 var playerHp = battleSo != null ? battleSo.FindProperty("playerMaxHp") : null;
                 r.Check("敵の移動・反撃とプレイヤーの敗北（Q3：BattleController の PlatformRig）", battleRig != null && battleRig.objectReferenceValue != null,

@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/macbook/dev/Ordinal-Scale/.codex/hooks/session-start.sh'"
+          }
+        ]
+      }
+    ]
+  }
+}

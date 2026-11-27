@@ -91,7 +91,7 @@ namespace OrdinalScale.EditorTools
         public static void CreateScene()
         {
             var exists = AssetDatabase.LoadAssetAtPath<SceneAsset>(QuestSceneBuilder.ScenePath) != null;
-            if (exists && !EditorUtility.DisplayDialog("OrdinalScale",
+            if (exists && !Application.isBatchMode && !EditorUtility.DisplayDialog("OrdinalScale",
                     $"{QuestSceneBuilder.ScenePath} を作り直しますか？（手で加えた変更は消えます）", "作り直す", "やめる"))
                 return;
 
@@ -237,6 +237,10 @@ namespace OrdinalScale.EditorTools
             r.Check("Minimum API Level", PlayerSettings.Android.minSdkVersion >= MinSdk, $"{(int)PlayerSettings.Android.minSdkVersion}（必要: {(int)MinSdk} 以上）");
             var apis = PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
             r.Check("Graphics API（先頭が Vulkan）", apis.Length > 0 && apis[0] == GraphicsDeviceType.Vulkan, string.Join(", ", apis));
+            var openXrSettings = OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);
+            r.Check("OpenXR 立体視描画（左右眼ずれ切り分け用 Multi Pass）",
+                openXrSettings != null && openXrSettings.renderMode == OpenXRSettings.RenderMode.MultiPass,
+                openXrSettings != null ? openXrSettings.renderMode.ToString() : "Android OpenXR 設定なし");
 
             // --- XR ---
             var perTarget = GetPerBuildTargetSettings();
@@ -324,7 +328,12 @@ namespace OrdinalScale.EditorTools
             }).ToArray();
 
             var openXrSettings = OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);
-            if (openXrSettings != null) EditorUtility.SetDirty(openXrSettings);
+            if (openXrSettings != null)
+            {
+                // 左右眼のずれを切り分けるため、互換性を優先した個別描画にする。
+                openXrSettings.renderMode = OpenXRSettings.RenderMode.MultiPass;
+                EditorUtility.SetDirty(openXrSettings);
+            }
 
             return (featureSet != null ? "Meta Quest 機能グループ=有効, " : "Meta Quest 機能グループ=見つからない, ") + string.Join(", ", results);
         }

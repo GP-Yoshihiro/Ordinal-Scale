@@ -27,5 +27,17 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "operates24h-unity@operates24h": true,
+    "operates24h-unityvr@operates24h": true
+  },
+  "extraKnownMarketplaces": {
+    "operates24h": {
+      "source": {
+        "source": "github",
+        "repo": "GP-Yoshihiro/operates24h-skills"
+      }
+    }
   }
 }
