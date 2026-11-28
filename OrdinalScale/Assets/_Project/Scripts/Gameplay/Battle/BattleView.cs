@@ -6,7 +6,7 @@ namespace OrdinalScale.Gameplay.Battle
     /// <summary>
     /// 戦闘の最小限の表示（E3：HP の減少が見える）。プレハブやマテリアルのアセットを増やさず、実行時にプリミティブで作る。
     /// - 敵の頭上の HP バー（背景＋緑の残量。現在 HP／最大 HP の割合で左詰めに減る（Q-7））。常にカメラの方を向く。
-    /// - その下にプレイヤーの HP バー（青。Q3）。
+    /// - プレイヤーの HP バー（青。Q3）は視界の左上に固定する（F4）。カメラの子にして頭の動きに遅れずに付いてくる。
     /// - 敵の攻撃の予備動作中、敵の頭上に赤い予告の印（Q3。この間に下がれば避けられる）。
     /// - 決着時の「VICTORY」／「DEFEAT」の文字（敵がいた位置の上）。
     /// どちらもワールド空間に置くので、Editor の Game ビューと Quest のヘッドセット内の両方に出る（Quest では未確認）。
@@ -28,8 +28,15 @@ namespace OrdinalScale.Gameplay.Battle
         [Tooltip("VICTORY の文字の高さ（床からの m）。")]
         [SerializeField, Min(0.2f)] private float victoryHeight = 1.4f;
 
+        [Header("プレイヤー HP（視界の左上に固定。F4）")]
+        [Tooltip("カメラから見た位置（m）。x が負で左、y が正で上、z が奥行き。視線の約15°左・約10°上（Quest 3 の視野の端より内側で、首を動かさず目だけで読める範囲）。")]
+        [SerializeField] private Vector3 playerHudOffset = new Vector3(-0.27f, 0.18f, 1f);
+        [SerializeField, Min(0.05f)] private float playerBarWidth = 0.24f;
+        [SerializeField, Min(0.005f)] private float playerBarHeight = 0.024f;
+
         private Transform _barRoot;
         private Transform _fill;
+        private Transform _playerRoot;
         private Transform _playerFill;
         private Transform _warning;
         private TextMesh _victory;
@@ -49,11 +56,15 @@ namespace OrdinalScale.Gameplay.Battle
             _barRoot.SetParent(transform, false);
             CreateQuad("Back", _barRoot, barBackColor, new Vector3(barWidth, barHeight, 0.005f), Vector3.zero);
             _fill = CreateQuad("Fill", _barRoot, enemyFillColor, new Vector3(barWidth, barHeight * 0.75f, 0.006f), new Vector3(0f, 0f, -0.006f));
-            // プレイヤーの HP（Q3）：敵のバーのすぐ下に青で出す（ヘッドセット内でも被弾が分かるように）
-            var playerY = -barHeight * 1.4f;
-            CreateQuad("PlayerBack", _barRoot, barBackColor, new Vector3(barWidth, barHeight * 0.6f, 0.005f), new Vector3(0f, playerY, 0f));
-            _playerFill = CreateQuad("PlayerFill", _barRoot, playerFillColor, new Vector3(barWidth, barHeight * 0.45f, 0.006f), new Vector3(0f, playerY, -0.006f));
             _barRoot.gameObject.SetActive(false);
+
+            // プレイヤーの HP（Q3）：視界の左上に固定（F4）。敵を見ていなくても被弾が分かるように、敵のバーとは分ける
+            _playerRoot = new GameObject("PlayerHealthBar").transform;
+            _playerRoot.SetParent(transform, false);
+            CreateQuad("PlayerBack", _playerRoot, barBackColor, new Vector3(playerBarWidth, playerBarHeight, 0.002f), Vector3.zero);
+            _playerFill = CreateQuad("PlayerFill", _playerRoot, playerFillColor, new Vector3(playerBarWidth, playerBarHeight * 0.75f, 0.003f), new Vector3(0f, 0f, -0.003f));
+            _playerRoot.gameObject.SetActive(false);
+            AttachPlayerHudToCamera();
 
             // 攻撃の予告の印（Q3）
             var warning = PlaceholderMaterial.CreateShape(PrimitiveType.Sphere, "AttackWarning");
@@ -83,12 +94,19 @@ namespace OrdinalScale.Gameplay.Battle
             label.SetActive(false);
         }
 
+        private void OnDestroy()
+        {
+            // カメラの子に移しているので、自分と一緒には消えない。シーンの作り直しで残らないよう明示的に消す
+            if (_playerRoot != null) Destroy(_playerRoot.gameObject);
+        }
+
         /// <summary>HP バーを付ける敵と、その体の高さ。</summary>
         public void Bind(Transform enemy, float bodyHeight)
         {
             _target = enemy;
             _targetHeight = bodyHeight;
             _barRoot.gameObject.SetActive(enemy != null);
+            if (_playerRoot != null) _playerRoot.gameObject.SetActive(enemy != null);
             if (enemy != null) _diagnoseAt = Time.time + 2f;
         }
 
@@ -107,9 +125,8 @@ namespace OrdinalScale.Gameplay.Battle
         {
             _playerRatio = max > 0 ? Mathf.Clamp01((float)current / max) : 0f;
             if (_playerFill == null) return;
-            var y = -barHeight * 1.4f;
-            _playerFill.localScale = new Vector3(barWidth * _playerRatio, barHeight * 0.45f, 0.006f);
-            _playerFill.localPosition = new Vector3(-(1f - _playerRatio) * barWidth * 0.5f, y, -0.006f);
+            _playerFill.localScale = new Vector3(playerBarWidth * _playerRatio, playerBarHeight * 0.75f, 0.003f);
+            _playerFill.localPosition = new Vector3(-(1f - _playerRatio) * playerBarWidth * 0.5f, 0f, -0.003f);
             _playerFill.gameObject.SetActive(_playerRatio > 0f);
         }
 
@@ -122,6 +139,7 @@ namespace OrdinalScale.Gameplay.Battle
         public void HideHealthBar()
         {
             _barRoot.gameObject.SetActive(false);
+            if (_playerRoot != null) _playerRoot.gameObject.SetActive(false);
         }
 
         /// <summary>撃破の表示。position は敵の足元。</summary>
@@ -142,6 +160,8 @@ namespace OrdinalScale.Gameplay.Battle
         private void LateUpdate()
         {
             if (_camera == null) _camera = Camera.main;
+            // カメラが後から用意された・差し替わったときに付け直す（カメラが無い間は何もしない）
+            if (_camera != null && _playerRoot != null && _playerRoot.parent != _camera.transform) AttachPlayerHudToCamera();
             if (_diagnoseAt > 0f && Time.time >= _diagnoseAt)
             {
                 _diagnoseAt = -1f;
@@ -149,7 +169,8 @@ namespace OrdinalScale.Gameplay.Battle
                           $"root active={_barRoot.gameObject.activeInHierarchy} pos={_barRoot.position.ToString("F2")} target={(_target != null ? _target.name + " " + _target.position.ToString("F2") : "なし")} | " +
                           $"{PlaceholderMaterial.Describe(_barRoot.GetChild(0).GetComponent<Renderer>(), _camera)} | " +
                           $"{PlaceholderMaterial.Describe(_fill.GetComponent<Renderer>(), _camera)} | " +
-                          $"比較 敵 {(_target != null ? PlaceholderMaterial.Describe(_target.GetComponentInChildren<Renderer>(), _camera) : "-")}", this);
+                          $"比較 敵 {(_target != null ? PlaceholderMaterial.Describe(_target.GetComponentInChildren<Renderer>(), _camera) : "-")} | " +
+                          $"プレイヤーHP(F4) active={_playerRoot.gameObject.activeInHierarchy} parent={(_playerRoot.parent != null ? _playerRoot.parent.name : "なし")} local={_playerRoot.localPosition.ToString("F2")}", this);
             }
 
             if (_camera == null) return;
@@ -177,6 +198,16 @@ namespace OrdinalScale.Gameplay.Battle
             {
                 _victory.transform.SetPositionAndRotation(_victoryAnchor, Billboard(_victoryAnchor, cam));
             }
+        }
+
+        // カメラの子にする：LateUpdate で毎回置き直すと、XR の頭の姿勢の更新（描画直前）より1フレーム遅れて揺れて見えるため
+        private void AttachPlayerHudToCamera()
+        {
+            if (_camera == null) _camera = Camera.main;
+            if (_camera == null || _playerRoot == null) return;
+            _playerRoot.SetParent(_camera.transform, false);
+            _playerRoot.localPosition = playerHudOffset;
+            _playerRoot.localRotation = Quaternion.identity;
         }
 
         // 表示物の +Z をカメラと反対に向ける（文字が正しく読める向き）。水平だけ回し、傾けない
