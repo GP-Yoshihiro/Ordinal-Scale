@@ -3,7 +3,7 @@ using OrdinalScale.Core.Combat;
 
 namespace OrdinalScale.Core.Tests
 {
-    /// <summary>振りの開始・継続・終了（C1・C2・C5・C8）。速さのしきい値は仮の値（開始1.5・終了0.6 m/s、終了の継続80ms、最短100ms）。</summary>
+    /// <summary>振りの開始・継続・終了（C1・C2・C5・C8）。テストはコードの既定値（開始1.5・終了0.6 m/s、終了の継続80ms、最短100ms）で書く。実機の値は SwordTuning.asset。</summary>
     public class SwingDetectorTests
     {
         private const double Dt = 0.01; // 100Hz で数えやすくする
@@ -82,6 +82,8 @@ namespace OrdinalScale.Core.Tests
             Assert.That(end.Phase, Is.EqualTo(SwingPhase.Ended));
             Assert.That(end.Break, Is.EqualTo(SwingBreak.SlowedDown));
             Assert.That(end.IsSwinging, Is.False);
+            // 開始は最初の速い区間の始まり（t=0.01）、終了は t=0.29
+            Assert.That(end.SwingSeconds, Is.EqualTo(0.28).Within(1e-6), "振りの長さ");
             Assert.That(f.Next(0f).Phase, Is.EqualTo(SwingPhase.Idle));
         }
 
@@ -126,6 +128,7 @@ namespace OrdinalScale.Core.Tests
             var lost = f.Raw(BladeSample.Untracked(f.Time + Dt));
             Assert.That(lost.Phase, Is.EqualTo(SwingPhase.Ended));
             Assert.That(lost.Break, Is.EqualTo(SwingBreak.TrackingLost));
+            Assert.That(lost.SwingSeconds, Is.EqualTo(0.02).Within(1e-6), "打ち切りでも開始からの長さを出す");
 
             // 復帰直後のサンプルは、どれだけ離れた位置でも速さを出さない
             var back = f.Raw(new BladeSample(f.Time + 2 * Dt, true, 5f, 1f, 0f, 5f, 1f, 0.9f));
