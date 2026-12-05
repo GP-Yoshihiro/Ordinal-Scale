@@ -1,0 +1,8 @@
+10-24 10:40:05.094 16040 16090 I Unity   : [OrdinalScale][Q0] 剣 tip=(-0.43,1.23,0.85) len=0.90m 刃先最大速度=8.75m/s（直近2秒）
+10-24 10:40:05.094 16040 16090 I Unity   : OrdinalScale.Gameplay.Combat.SwordPoseDebugView:Update()
+10-24 10:40:07.095 16040 16090 I Unity   : [OrdinalScale][Q0] 剣 tip=(0.49,1.34,0.90) len=0.90m 刃先最大速度=5.00m/s（直近2秒）
+10-24 10:40:07.095 16040 16090 I Unity   : OrdinalScale.Gameplay.Combat.SwordPoseDebugView:Update()
+10-24 10:40:09.109 16040 16090 I Unity   : [OrdinalScale][Q0] 剣 tip=(0.24,1.48,0.67) len=0.90m 刃先最大速度=2.19m/s（直近2秒）
+10-24 10:40:09.109 16040 16090 I Unity   : OrdinalScale.Gameplay.Combat.SwordPoseDebugView:Update()
+10-24 10:40:10.449 16040 16090 I Unity   : [OrdinalScale][Q0] 剣: 非表示（追跡の途切れ・ドラッグ終了）
+10-24 10:40:10.449 16040 16090 I Unity   : OrdinalScale.Gameplay.Combat.SwordPoseDebugView:Update()

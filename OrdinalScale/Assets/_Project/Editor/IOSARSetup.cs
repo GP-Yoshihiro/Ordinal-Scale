@@ -20,7 +20,7 @@ namespace OrdinalScale.EditorTools
     /// <summary>
     /// iPhone AR 先行検証（S1〜S4）用の Editor メニュー。
     /// 1. Player 設定の適用 → 2. 設定の検証 → 3. iOS 開発ビルド の順に使う。
-    /// 検証とビルドの結果は Claude/reports/evidence/ にテキストで残し、S1 の証拠にする。
+    /// 検証とビルドの結果は Claude/evidence/ にテキストで残し、S1 の証拠にする。
     /// </summary>
     public static class IOSARSetup
     {
@@ -250,7 +250,7 @@ namespace OrdinalScale.EditorTools
             }
         }
 
-        /// <summary>OK/NG の一覧を作り、リポジトリの Claude/reports/evidence/ とクリップボードに残す。</summary>
+        /// <summary>OK/NG の一覧を作り、リポジトリの Claude/evidence/ とクリップボードに残す。</summary>
         private sealed class CheckReport
         {
             private readonly StringBuilder _sb = new StringBuilder();
@@ -285,7 +285,7 @@ namespace OrdinalScale.EditorTools
                 try
                 {
                     // Application.dataPath = <repo>/OrdinalScale/Assets
-                    var dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Claude", "reports", "evidence"));
+                    var dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Claude", "evidence"));
                     Directory.CreateDirectory(dir);
                     var path = Path.Combine(dir, $"{DateTime.Now:yyyyMMdd-HHmmss}_{_title.Replace(' ', '_')}.txt");
                     File.WriteAllText(path, Text, new UTF8Encoding(false));

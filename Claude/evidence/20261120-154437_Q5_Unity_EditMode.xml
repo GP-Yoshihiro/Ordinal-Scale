@@ -1,0 +1,1230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="188" result="Passed" total="188" passed="188" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.0865471">
+  <test-suite type="TestSuite" id="1000" name="OrdinalScale" fullname="OrdinalScale" runstate="Runnable" testcasecount="188" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.086547" total="188" passed="188" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1214" name="OrdinalScale.Core.Tests.dll" fullname="/Users/macbook/dev/Ordinal-Scale-q5/OrdinalScale/Library/ScriptAssemblies/OrdinalScale.Core.Tests.dll" runstate="Runnable" testcasecount="188" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.082892" total="188" passed="188" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="23526" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1215" name="OrdinalScale" fullname="OrdinalScale" runstate="Runnable" testcasecount="188" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.082758" total="188" passed="188" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1216" name="Core" fullname="OrdinalScale.Core" runstate="Runnable" testcasecount="188" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.082700" total="188" passed="188" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1217" name="Tests" fullname="OrdinalScale.Core.Tests" runstate="Runnable" testcasecount="188" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.082542" total="188" passed="188" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="BattleDefeatTests" fullname="OrdinalScale.Core.Tests.BattleDefeatTests" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.024863" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1005" name="BothSidesAttacksAreIgnoredAfterDefeat" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.BothSidesAttacksAreIgnoredAfterDefeat" methodname="BothSidesAttacksAreIgnoredAfterDefeat" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="634255014" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.009928" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="DefeatOffersQuitAndRetry" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.DefeatOffersQuitAndRetry" methodname="DefeatOffersQuitAndRetry" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1579263466" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000587" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="EnemyAttacksAreIgnoredAfterVictory" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.EnemyAttacksAreIgnoredAfterVictory" methodname="EnemyAttacksAreIgnoredAfterVictory" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1272053792" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000121" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="EnemyBrainAndSessionReachDefeatAgainstAStillPlayer" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.EnemyBrainAndSessionReachDefeatAgainstAStillPlayer" methodname="EnemyBrainAndSessionReachDefeatAgainstAStillPlayer" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="749187849" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.002423" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="FifthEnemyHitDefeatsThePlayerOnce" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.FifthEnemyHitDefeatsThePlayerOnce" methodname="FifthEnemyHitDefeatsThePlayerOnce" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1915962200" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000249" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="FourEnemyHitsDoNotDefeatThePlayer" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.FourEnemyHitsDoNotDefeatThePlayer" methodname="FourEnemyHitsDoNotDefeatThePlayer" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1694563799" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="PlayerMaxHpMustBePositive" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.PlayerMaxHpMustBePositive" methodname="PlayerMaxHpMustBePositive" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1229249107" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.003295" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="PlayerStartsWithFiveHp" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.PlayerStartsWithFiveHp" methodname="PlayerStartsWithFiveHp" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1069056445" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000093" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="ResultsDoNotLeakAcrossRounds" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.ResultsDoNotLeakAcrossRounds" methodname="ResultsDoNotLeakAcrossRounds" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="53180913" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000279" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1008" name="RetryAfterDefeatRestoresBothSides" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.RetryAfterDefeatRestoresBothSides" methodname="RetryAfterDefeatRestoresBothSides" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1655355321" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000187" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="RetryAfterVictoryRestoresPlayerHpToo" fullname="OrdinalScale.Core.Tests.BattleDefeatTests.RetryAfterVictoryRestoresPlayerHpToo" methodname="RetryAfterVictoryRestoresPlayerHpToo" classname="OrdinalScale.Core.Tests.BattleDefeatTests" runstate="Runnable" seed="1021881396" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1013" name="BattleScenarioTests" fullname="OrdinalScale.Core.Tests.BattleScenarioTests" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.011239" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1018" name="MixedActionsOnlyValidHitsCount" fullname="OrdinalScale.Core.Tests.BattleScenarioTests.MixedActionsOnlyValidHitsCount" methodname="MixedActionsOnlyValidHitsCount" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" seed="2110193902" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.004837" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="NineValidSwingsLeaveOneHp" fullname="OrdinalScale.Core.Tests.BattleScenarioTests.NineValidSwingsLeaveOneHp" methodname="NineValidSwingsLeaveOneHp" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" seed="226574495" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000373" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="RetryResetsAndTheEnemyCanBeDefeatedAgain" fullname="OrdinalScale.Core.Tests.BattleScenarioTests.RetryResetsAndTheEnemyCanBeDefeatedAgain" methodname="RetryResetsAndTheEnemyCanBeDefeatedAgain" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" seed="131149249" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000930" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="SlowPressesNeverReduceHp" fullname="OrdinalScale.Core.Tests.BattleScenarioTests.SlowPressesNeverReduceHp" methodname="SlowPressesNeverReduceHp" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" seed="1831433212" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.002582" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="SwingsAfterVictoryDoNotCount" fullname="OrdinalScale.Core.Tests.BattleScenarioTests.SwingsAfterVictoryDoNotCount" methodname="SwingsAfterVictoryDoNotCount" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" seed="160755124" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000546" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="TenValidSwingsDefeatTheEnemy" fullname="OrdinalScale.Core.Tests.BattleScenarioTests.TenValidSwingsDefeatTheEnemy" methodname="TenValidSwingsDefeatTheEnemy" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" seed="1926691273" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000381" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="WhiffsNeverReduceHp" fullname="OrdinalScale.Core.Tests.BattleScenarioTests.WhiffsNeverReduceHp" methodname="WhiffsNeverReduceHp" classname="OrdinalScale.Core.Tests.BattleScenarioTests" runstate="Runnable" seed="766471763" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000611" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1021" name="BattleSessionTests" fullname="OrdinalScale.Core.Tests.BattleSessionTests" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.002889" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1027" name="ChoicesAppearOnlyAfterVictory" fullname="OrdinalScale.Core.Tests.BattleSessionTests.ChoicesAppearOnlyAfterVictory" methodname="ChoicesAppearOnlyAfterVictory" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="1013916398" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000311" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="DefaultNeedsTenValidHits" fullname="OrdinalScale.Core.Tests.BattleSessionTests.DefaultNeedsTenValidHits" methodname="DefaultNeedsTenValidHits" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="1742058018" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="EachValidHitRemovesOneHp" fullname="OrdinalScale.Core.Tests.BattleSessionTests.EachValidHitRemovesOneHp" methodname="EachValidHitRemovesOneHp" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="74797523" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000375" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="HitsAfterVictoryAreIgnored" fullname="OrdinalScale.Core.Tests.BattleSessionTests.HitsAfterVictoryAreIgnored" methodname="HitsAfterVictoryAreIgnored" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="389638504" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000207" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="HitsToDefeatIsConfigurable" fullname="OrdinalScale.Core.Tests.BattleSessionTests.HitsToDefeatIsConfigurable" methodname="HitsToDefeatIsConfigurable" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="672807217" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000069" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="HitsToDefeatMustBePositive" fullname="OrdinalScale.Core.Tests.BattleSessionTests.HitsToDefeatMustBePositive" methodname="HitsToDefeatMustBePositive" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="1510236895" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000203" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="NineHitsDoNotDefeat" fullname="OrdinalScale.Core.Tests.BattleSessionTests.NineHitsDoNotDefeat" methodname="NineHitsDoNotDefeat" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="783731762" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000186" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="QuitIsRequestedOnceAfterVictory" fullname="OrdinalScale.Core.Tests.BattleSessionTests.QuitIsRequestedOnceAfterVictory" methodname="QuitIsRequestedOnceAfterVictory" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="1558704743" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="RetryRestoresEnemyAndStartsNextRound" fullname="OrdinalScale.Core.Tests.BattleSessionTests.RetryRestoresEnemyAndStartsNextRound" methodname="RetryRestoresEnemyAndStartsNextRound" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="1136414311" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000259" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="TenthHitDefeatsAndRaisesVictoryOnce" fullname="OrdinalScale.Core.Tests.BattleSessionTests.TenthHitDefeatsAndRaisesVictoryOnce" methodname="TenthHitDefeatsAndRaisesVictoryOnce" classname="OrdinalScale.Core.Tests.BattleSessionTests" runstate="Runnable" seed="347884913" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000148" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1032" name="BladeSampleTests" fullname="OrdinalScale.Core.Tests.BladeSampleTests" classname="OrdinalScale.Core.Tests.BladeSampleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001304" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1037" name="LengthIsHiltToTipDistance" fullname="OrdinalScale.Core.Tests.BladeSampleTests.LengthIsHiltToTipDistance" methodname="LengthIsHiltToTipDistance" classname="OrdinalScale.Core.Tests.BladeSampleTests" runstate="Runnable" seed="2083257633" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000443" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="NoSpeedWhenEitherSampleIsUntracked" fullname="OrdinalScale.Core.Tests.BladeSampleTests.NoSpeedWhenEitherSampleIsUntracked" methodname="NoSpeedWhenEitherSampleIsUntracked" classname="OrdinalScale.Core.Tests.BladeSampleTests" runstate="Runnable" seed="1140082896" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="NoSpeedWhenTimeDoesNotAdvance" fullname="OrdinalScale.Core.Tests.BladeSampleTests.NoSpeedWhenTimeDoesNotAdvance" methodname="NoSpeedWhenTimeDoesNotAdvance" classname="OrdinalScale.Core.Tests.BladeSampleTests" runstate="Runnable" seed="866817428" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000066" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="TipSpeedIsDistanceOverTime" fullname="OrdinalScale.Core.Tests.BladeSampleTests.TipSpeedIsDistanceOverTime" methodname="TipSpeedIsDistanceOverTime" classname="OrdinalScale.Core.Tests.BladeSampleTests" runstate="Runnable" seed="679624854" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="TipSpeedUsesAllThreeAxes" fullname="OrdinalScale.Core.Tests.BladeSampleTests.TipSpeedUsesAllThreeAxes" methodname="TipSpeedUsesAllThreeAxes" classname="OrdinalScale.Core.Tests.BladeSampleTests" runstate="Runnable" seed="673122865" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000069" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1038" name="ChoicePanelsTests" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001672" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1041" name="AngledRayHitsWhereItCrossesThePlane" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.AngledRayHitsWhereItCrossesThePlane" methodname="AngledRayHitsWhereItCrossesThePlane" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="1779868452" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000166" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1043" name="CannotSelectBeforeArmTime" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.CannotSelectBeforeArmTime" methodname="CannotSelectBeforeArmTime" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="1554579272" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1047" name="HiddenPanelsCannotBeSelected" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.HiddenPanelsCannotBeSelected" methodname="HiddenPanelsCannotBeSelected" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="239236921" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000083" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="OnlyOneChoicePerShow" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.OnlyOneChoicePerShow" methodname="OnlyOneChoicePerShow" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="293119503" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000107" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="RayNearTheEdgeHitsAndOutsideMisses" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.RayNearTheEdgeHitsAndOutsideMisses" methodname="RayNearTheEdgeHitsAndOutsideMisses" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="520646464" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="RayPointingAwayOrParallelMisses" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.RayPointingAwayOrParallelMisses" methodname="RayPointingAwayOrParallelMisses" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="1331266348" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000077" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="RayThroughTheCenterHits" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.RayThroughTheCenterHits" methodname="RayThroughTheCenterHits" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="304766864" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000068" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="SelectNeedsAPanelUnderTheRay" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.SelectNeedsAPanelUnderTheRay" methodname="SelectNeedsAPanelUnderTheRay" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="1131182494" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000093" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="TwoInputSourcesShareTheSameLimits" fullname="OrdinalScale.Core.Tests.ChoicePanelsTests.TwoInputSourcesShareTheSameLimits" methodname="TwoInputSourcesShareTheSameLimits" classname="OrdinalScale.Core.Tests.ChoicePanelsTests" runstate="Runnable" seed="1527708714" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000125" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1048" name="DragSwordScenarioTests" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.003881" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1054" name="BackAndForthWithoutPauseIsOneSwingWithRepeatContact" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.BackAndForthWithoutPauseIsOneSwingWithRepeatContact" methodname="BackAndForthWithoutPauseIsOneSwingWithRepeatContact" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="170809380" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000528" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="BladeKeepsItsLengthAndPointsFromShoulderToTip" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.BladeKeepsItsLengthAndPointsFromShoulderToTip" methodname="BladeKeepsItsLengthAndPointsFromShoulderToTip" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="1562813581" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000476" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1049" name="FastDragAboveTheHeadIsWhiff" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.FastDragAboveTheHeadIsWhiff" methodname="FastDragAboveTheHeadIsWhiff" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="396839609" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000228" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1051" name="FastDragThroughTheBodyHitsOnce" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.FastDragThroughTheBodyHitsOnce" methodname="FastDragThroughTheBodyHitsOnce" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="1931126500" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000096" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1060" name="HiltLiesOnTheLineFromShoulderToTip" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.HiltLiesOnTheLineFromShoulderToTip" methodname="HiltLiesOnTheLineFromShoulderToTip" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="437306528" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000210" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="MoveIgnoresInvalidScreenHeightAndMovesBeforeBegin" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.MoveIgnoresInvalidScreenHeightAndMovesBeforeBegin" methodname="MoveIgnoresInvalidScreenHeightAndMovesBeforeBegin" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="561176007" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="NoBladeUnlessDragging" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.NoBladeUnlessDragging" methodname="NoBladeUnlessDragging" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="2084181149" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000105" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1055" name="PausingBetweenSwipesMakesTwoSwingsAndTwoHits" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.PausingBetweenSwipesMakesTwoSwingsAndTwoHits" methodname="PausingBetweenSwipesMakesTwoSwingsAndTwoHits" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="456692856" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000142" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="ReleasingAndPressingAgainAlsoMakesASeparateSwing" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.ReleasingAndPressingAgainAlsoMakesASeparateSwing" methodname="ReleasingAndPressingAgainAlsoMakesASeparateSwing" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="316659699" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000099" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="ShakingWhilePressedAgainstTheBodyNeverHits" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.ShakingWhilePressedAgainstTheBodyNeverHits" methodname="ShakingWhilePressedAgainstTheBodyNeverHits" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="485822001" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000152" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1050" name="SlowDragIntoTheBodyIsSlowContact" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.SlowDragIntoTheBodyIsSlowContact" methodname="SlowDragIntoTheBodyIsSlowContact" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="1913598026" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000160" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="StoppingInsideTheBodyAfterAHitIsHeldContact" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.StoppingInsideTheBodyAfterAHitIsHeldContact" methodname="StoppingInsideTheBodyAfterAHitIsHeldContact" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="455967452" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="TipSpeedIsMouseSpeedTimesCoefficient" fullname="OrdinalScale.Core.Tests.DragSwordScenarioTests.TipSpeedIsMouseSpeedTimesCoefficient" methodname="TipSpeedIsMouseSpeedTimesCoefficient" classname="OrdinalScale.Core.Tests.DragSwordScenarioTests" runstate="Runnable" seed="1542703" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000313" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1062" name="EnemyBrainTests" fullname="OrdinalScale.Core.Tests.EnemyBrainTests" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.004484" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1064" name="ApproachesAndStopsAtAttackRange" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.ApproachesAndStopsAtAttackRange" methodname="ApproachesAndStopsAtAttackRange" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="1287540244" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000323" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="AttacksRepeatAfterRecovery" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.AttacksRepeatAfterRecovery" methodname="AttacksRepeatAfterRecovery" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="1094265569" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000132" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="FastEnemyDoesNotOvershootIntoTheAttackRange" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.FastEnemyDoesNotOvershootIntoTheAttackRange" methodname="FastEnemyDoesNotOvershootIntoTheAttackRange" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="949063520" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000417" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="HugeFrameTimeIsClamped" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.HugeFrameTimeIsClamped" methodname="HugeFrameTimeIsClamped" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="1137024755" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="InvalidSettingsAreRejected" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.InvalidSettingsAreRejected" methodname="InvalidSettingsAreRejected" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="1114628922" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000337" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1065" name="NeverComesCloserThanAttackRange" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.NeverComesCloserThanAttackRange" methodname="NeverComesCloserThanAttackRange" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="802259275" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001782" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="ResetReturnsToSpawnAndWaits" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.ResetReturnsToSpawnAndWaits" methodname="ResetReturnsToSpawnAndWaits" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="1911010935" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000146" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="StaysInsideTheSafeRadiusWhenThePlayerWalksAway" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.StaysInsideTheSafeRadiusWhenThePlayerWalksAway" methodname="StaysInsideTheSafeRadiusWhenThePlayerWalksAway" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="1130149313" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000165" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1069" name="SteppingBackDuringWindUpDodges" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.SteppingBackDuringWindUpDodges" methodname="SteppingBackDuringWindUpDodges" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="303855445" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000082" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="StrikeLandsAfterWindUpWhenThePlayerStays" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.StrikeLandsAfterWindUpWhenThePlayerStays" methodname="StrikeLandsAfterWindUpWhenThePlayerStays" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="571814401" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000105" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="WaitsBeforeMoving" fullname="OrdinalScale.Core.Tests.EnemyBrainTests.WaitsBeforeMoving" methodname="WaitsBeforeMoving" classname="OrdinalScale.Core.Tests.EnemyBrainTests" runstate="Runnable" seed="920682125" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000073" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1074" name="EnemyPlacementSessionTests" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001952" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1083" name="AfterRemovalNextValidTapPlacesAgain" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.AfterRemovalNextValidTapPlacesAgain" methodname="AfterRemovalNextValidTapPlacesAgain" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="1881654124" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000295" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="BlockedTapKeepsExistingEnemyWhereItWas" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.BlockedTapKeepsExistingEnemyWhereItWas" methodname="BlockedTapKeepsExistingEnemyWhereItWas" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="898676821" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000159" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="CountsAndLastResultTrackEveryAttempt" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.CountsAndLastResultTrackEveryAttempt" methodname="CountsAndLastResultTrackEveryAttempt" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="1459345228" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000145" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="FirstValidTapPlacesEnemy" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.FirstValidTapPlacesEnemy" methodname="FirstValidTapPlacesEnemy" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="595208092" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000102" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1079" name="InvalidTargetDoesNotPlaceEnemy" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.InvalidTargetDoesNotPlaceEnemy" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000407" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1077" name="InvalidTargetDoesNotPlaceEnemy(None,TargetNotOnPlane)" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.InvalidTargetDoesNotPlaceEnemy(None,TargetNotOnPlane)" methodname="InvalidTargetDoesNotPlaceEnemy" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="759943703" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000150" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1078" name="InvalidTargetDoesNotPlaceEnemy(Vertical,TargetNotHorizontal)" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.InvalidTargetDoesNotPlaceEnemy(Vertical,TargetNotHorizontal)" methodname="InvalidTargetDoesNotPlaceEnemy" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="1270143426" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1080" name="NoPlaneDetectedBlocksEvenIfRayHitsSomething" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.NoPlaneDetectedBlocksEvenIfRayHitsSomething" methodname="NoPlaneDetectedBlocksEvenIfRayHitsSomething" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="125035855" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000070" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="SecondValidTapMovesTheSameSingleEnemy" fullname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests.SecondValidTapMovesTheSameSingleEnemy" methodname="SecondValidTapMovesTheSameSingleEnemy" classname="OrdinalScale.Core.Tests.EnemyPlacementSessionTests" runstate="Runnable" seed="1136409963" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000074" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1084" name="HealthTests" fullname="OrdinalScale.Core.Tests.HealthTests" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001524" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1087" name="DamageReducesHpUntilKilled" fullname="OrdinalScale.Core.Tests.HealthTests.DamageReducesHpUntilKilled" methodname="DamageReducesHpUntilKilled" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" seed="1305440671" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000192" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="DiedFiresOnceAndFurtherDamageIsIgnored" fullname="OrdinalScale.Core.Tests.HealthTests.DiedFiresOnceAndFurtherDamageIsIgnored" methodname="DiedFiresOnceAndFurtherDamageIsIgnored" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" seed="1426476875" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="OverkillClampsToZeroAndReportsDealtAmount" fullname="OrdinalScale.Core.Tests.HealthTests.OverkillClampsToZeroAndReportsDealtAmount" methodname="OverkillClampsToZeroAndReportsDealtAmount" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" seed="1877641097" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000145" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="RejectsNonPositiveMax" fullname="OrdinalScale.Core.Tests.HealthTests.RejectsNonPositiveMax" methodname="RejectsNonPositiveMax" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" seed="561149265" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000186" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="ResetRestoresFullHpAndAllowsAnotherKill" fullname="OrdinalScale.Core.Tests.HealthTests.ResetRestoresFullHpAndAllowsAnotherKill" methodname="ResetRestoresFullHpAndAllowsAnotherKill" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" seed="1871176973" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000168" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="StartsAtMax" fullname="OrdinalScale.Core.Tests.HealthTests.StartsAtMax" methodname="StartsAtMax" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" seed="1686700311" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000062" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="ZeroOrNegativeDamageIsIgnored" fullname="OrdinalScale.Core.Tests.HealthTests.ZeroOrNegativeDamageIsIgnored" methodname="ZeroOrNegativeDamageIsIgnored" classname="OrdinalScale.Core.Tests.HealthTests" runstate="Runnable" seed="1430988223" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000078" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1092" name="PlacementGateTests" fullname="OrdinalScale.Core.Tests.PlacementGateTests" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.002364" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1093" name="AllowsPlacementWhenTrackingWithPlane" fullname="OrdinalScale.Core.Tests.PlacementGateTests.AllowsPlacementWhenTrackingWithPlane" methodname="AllowsPlacementWhenTrackingWithPlane" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="177786446" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000077" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1098" name="BlocksUntilTrackingIsNormal" fullname="OrdinalScale.Core.Tests.PlacementGateTests.BlocksUntilTrackingIsNormal" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000330" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1095" name="BlocksUntilTrackingIsNormal(Unsupported,TrackingUnsupported)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.BlocksUntilTrackingIsNormal(Unsupported,TrackingUnsupported)" methodname="BlocksUntilTrackingIsNormal" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1678648083" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000066" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1096" name="BlocksUntilTrackingIsNormal(Initializing,TrackingInitializing)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.BlocksUntilTrackingIsNormal(Initializing,TrackingInitializing)" methodname="BlocksUntilTrackingIsNormal" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1723333223" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000030" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1097" name="BlocksUntilTrackingIsNormal(Limited,TrackingLimited)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.BlocksUntilTrackingIsNormal(Limited,TrackingLimited)" methodname="BlocksUntilTrackingIsNormal" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1991022182" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1099" name="BlocksWhenNoPlaneDetected" fullname="OrdinalScale.Core.Tests.PlacementGateTests.BlocksWhenNoPlaneDetected" methodname="BlocksWhenNoPlaneDetected" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1092263336" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="CameraDeniedTakesPriorityOverEverything" fullname="OrdinalScale.Core.Tests.PlacementGateTests.CameraDeniedTakesPriorityOverEverything" methodname="CameraDeniedTakesPriorityOverEverything" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="2051161021" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000053" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="NegativePlaneCountIsTreatedAsZero" fullname="OrdinalScale.Core.Tests.PlacementGateTests.NegativePlaneCountIsTreatedAsZero" methodname="NegativePlaneCountIsTreatedAsZero" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1946366357" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000071" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1110" name="OnlyUpwardHorizontalSurfaceAcceptsPlacement" fullname="OrdinalScale.Core.Tests.PlacementGateTests.OnlyUpwardHorizontalSurfaceAcceptsPlacement" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000549" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1105" name="OnlyUpwardHorizontalSurfaceAcceptsPlacement(HorizontalUp,None)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.OnlyUpwardHorizontalSurfaceAcceptsPlacement(HorizontalUp,None)" methodname="OnlyUpwardHorizontalSurfaceAcceptsPlacement" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1681526035" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000073" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1106" name="OnlyUpwardHorizontalSurfaceAcceptsPlacement(None,TargetNotOnPlane)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.OnlyUpwardHorizontalSurfaceAcceptsPlacement(None,TargetNotOnPlane)" methodname="OnlyUpwardHorizontalSurfaceAcceptsPlacement" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="772145720" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000041" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1107" name="OnlyUpwardHorizontalSurfaceAcceptsPlacement(Vertical,TargetNotHorizontal)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.OnlyUpwardHorizontalSurfaceAcceptsPlacement(Vertical,TargetNotHorizontal)" methodname="OnlyUpwardHorizontalSurfaceAcceptsPlacement" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="369629558" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1108" name="OnlyUpwardHorizontalSurfaceAcceptsPlacement(HorizontalDown,TargetNotHorizontal)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.OnlyUpwardHorizontalSurfaceAcceptsPlacement(HorizontalDown,TargetNotHorizontal)" methodname="OnlyUpwardHorizontalSurfaceAcceptsPlacement" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="553267400" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000040" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="OnlyUpwardHorizontalSurfaceAcceptsPlacement(Other,TargetNotHorizontal)" fullname="OrdinalScale.Core.Tests.PlacementGateTests.OnlyUpwardHorizontalSurfaceAcceptsPlacement(Other,TargetNotHorizontal)" methodname="OnlyUpwardHorizontalSurfaceAcceptsPlacement" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="783186596" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1111" name="SurfaceCheckComesAfterStateChecks" fullname="OrdinalScale.Core.Tests.PlacementGateTests.SurfaceCheckComesAfterStateChecks" methodname="SurfaceCheckComesAfterStateChecks" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1577106853" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000051" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1104" name="TargetEvaluationReportsStateProblemFirst" fullname="OrdinalScale.Core.Tests.PlacementGateTests.TargetEvaluationReportsStateProblemFirst" methodname="TargetEvaluationReportsStateProblemFirst" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="303319555" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="TargetOffPlaneIsRejectedEvenWhenReady" fullname="OrdinalScale.Core.Tests.PlacementGateTests.TargetOffPlaneIsRejectedEvenWhenReady" methodname="TargetOffPlaneIsRejectedEvenWhenReady" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="1357302651" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="TrackingNormalizesStaleCameraDenial" fullname="OrdinalScale.Core.Tests.PlacementGateTests.TrackingNormalizesStaleCameraDenial" methodname="TrackingNormalizesStaleCameraDenial" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="708971989" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000143" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1100" name="UnknownPermissionDoesNotBlockOnceTracking" fullname="OrdinalScale.Core.Tests.PlacementGateTests.UnknownPermissionDoesNotBlockOnceTracking" methodname="UnknownPermissionDoesNotBlockOnceTracking" classname="OrdinalScale.Core.Tests.PlacementGateTests" runstate="Runnable" seed="244519849" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000055" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1112" name="PlacementMathTests" fullname="OrdinalScale.Core.Tests.PlacementMathTests" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001655" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1116" name="EnemyTurnsTowardPlayer" fullname="OrdinalScale.Core.Tests.PlacementMathTests.EnemyTurnsTowardPlayer" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000418" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1113" name="EnemyTurnsTowardPlayer(0.0f,1.0f,0.0f)" fullname="OrdinalScale.Core.Tests.PlacementMathTests.EnemyTurnsTowardPlayer(0.0f,1.0f,0.0f)" methodname="EnemyTurnsTowardPlayer" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="453715892" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000188" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="EnemyTurnsTowardPlayer(1.0f,0.0f,90.0f)" fullname="OrdinalScale.Core.Tests.PlacementMathTests.EnemyTurnsTowardPlayer(1.0f,0.0f,90.0f)" methodname="EnemyTurnsTowardPlayer" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="1736620606" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1115" name="EnemyTurnsTowardPlayer(-1.0f,0.0f,-90.0f)" fullname="OrdinalScale.Core.Tests.PlacementMathTests.EnemyTurnsTowardPlayer(-1.0f,0.0f,-90.0f)" methodname="EnemyTurnsTowardPlayer" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="11691263" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000020" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1117" name="PlayerBehindGivesHalfTurn" fullname="OrdinalScale.Core.Tests.PlacementMathTests.PlayerBehindGivesHalfTurn" methodname="PlayerBehindGivesHalfTurn" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="1323033772" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="PointInFrontFollowsHorizontalGaze" fullname="OrdinalScale.Core.Tests.PlacementMathTests.PointInFrontFollowsHorizontalGaze" methodname="PointInFrontFollowsHorizontalGaze" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="594899358" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000121" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="PointInFrontIgnoresLookingDown" fullname="OrdinalScale.Core.Tests.PlacementMathTests.PointInFrontIgnoresLookingDown" methodname="PointInFrontIgnoresLookingDown" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="487759724" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1122" name="PointInFrontNormalizesDiagonalGaze" fullname="OrdinalScale.Core.Tests.PlacementMathTests.PointInFrontNormalizesDiagonalGaze" methodname="PointInFrontNormalizesDiagonalGaze" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="682378665" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="PointInFrontRejectsNonPositiveDistance" fullname="OrdinalScale.Core.Tests.PlacementMathTests.PointInFrontRejectsNonPositiveDistance" methodname="PointInFrontRejectsNonPositiveDistance" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="896739031" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000048" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="PointInFrontUndefinedWhenLookingStraightDown" fullname="OrdinalScale.Core.Tests.PlacementMathTests.PointInFrontUndefinedWhenLookingStraightDown" methodname="PointInFrontUndefinedWhenLookingStraightDown" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="868570365" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000082" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="SamePositionHasNoDefinedFacing" fullname="OrdinalScale.Core.Tests.PlacementMathTests.SamePositionHasNoDefinedFacing" methodname="SamePositionHasNoDefinedFacing" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="1670528810" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000057" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="UsesRelativePositionNotAbsolute" fullname="OrdinalScale.Core.Tests.PlacementMathTests.UsesRelativePositionNotAbsolute" methodname="UsesRelativePositionNotAbsolute" classname="OrdinalScale.Core.Tests.PlacementMathTests" runstate="Runnable" seed="1735272325" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000066" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1125" name="PlacementMessagesTests" fullname="OrdinalScale.Core.Tests.PlacementMessagesTests" classname="OrdinalScale.Core.Tests.PlacementMessagesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.002264" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1129" name="DescribeDistinguishesPlacedAndMoved" fullname="OrdinalScale.Core.Tests.PlacementMessagesTests.DescribeDistinguishesPlacedAndMoved" methodname="DescribeDistinguishesPlacedAndMoved" classname="OrdinalScale.Core.Tests.PlacementMessagesTests" runstate="Runnable" seed="1544719095" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000453" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1128" name="DescribeIncludesAttemptNumberCodeAndHint" fullname="OrdinalScale.Core.Tests.PlacementMessagesTests.DescribeIncludesAttemptNumberCodeAndHint" methodname="DescribeIncludesAttemptNumberCodeAndHint" classname="OrdinalScale.Core.Tests.PlacementMessagesTests" runstate="Runnable" seed="2064638437" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000700" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="EveryBlockReasonHasItsOwnExplicitHint" fullname="OrdinalScale.Core.Tests.PlacementMessagesTests.EveryBlockReasonHasItsOwnExplicitHint" methodname="EveryBlockReasonHasItsOwnExplicitHint" classname="OrdinalScale.Core.Tests.PlacementMessagesTests" runstate="Runnable" seed="2012271150" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000691" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1127" name="NoneHasNoHint" fullname="OrdinalScale.Core.Tests.PlacementMessagesTests.NoneHasNoHint" methodname="NoneHasNoHint" classname="OrdinalScale.Core.Tests.PlacementMessagesTests" runstate="Runnable" seed="957470601" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1130" name="StrikeEventRecorderTests" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.005639" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1132" name="ContactOutsideSwingIsSlowContact" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.ContactOutsideSwingIsSlowContact" methodname="ContactOutsideSwingIsSlowContact" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="2062233537" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001268" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1141" name="EveryKindHasJapaneseAndShortText" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.EveryKindHasJapaneseAndShortText" methodname="EveryKindHasJapaneseAndShortText" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="1010108476" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001801" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1133" name="HoldingAfterHitIsOneHitAndOneHeldContact" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.HoldingAfterHitIsOneHitAndOneHeldContact" methodname="HoldingAfterHitIsOneHitAndOneHeldContact" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="797506061" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000418" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1135" name="PressThenSwingWhileTouchingIsContactWithoutHit" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.PressThenSwingWhileTouchingIsContactWithoutHit" methodname="PressThenSwingWhileTouchingIsContactWithoutHit" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="1775843402" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000142" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="ProcessAppendsWithoutClearingAndReturnsCount" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.ProcessAppendsWithoutClearingAndReturnsCount" methodname="ProcessAppendsWithoutClearingAndReturnsCount" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="2105076574" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="RecontactInSameSwingIsRepeatContact" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.RecontactInSameSwingIsRepeatContact" methodname="RecontactInSameSwingIsRepeatContact" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="176220127" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000196" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1140" name="ResetClearsCounters" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.ResetClearsCounters" methodname="ResetClearsCounters" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="1868418768" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000096" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="SeparateSwingsAreCountedSeparately" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.SeparateSwingsAreCountedSeparately" methodname="SeparateSwingsAreCountedSeparately" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="1713652905" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000156" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="SingleFrameContactIsNotHeld" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.SingleFrameContactIsNotHeld" methodname="SingleFrameContactIsNotHeld" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="1781065796" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000095" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1138" name="SwingEndedByReleaseKeepsTheReason" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.SwingEndedByReleaseKeepsTheReason" methodname="SwingEndedByReleaseKeepsTheReason" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="1930352765" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1131" name="SwingWithoutContactIsWhiff" fullname="OrdinalScale.Core.Tests.StrikeEventRecorderTests.SwingWithoutContactIsWhiff" methodname="SwingWithoutContactIsWhiff" classname="OrdinalScale.Core.Tests.StrikeEventRecorderTests" runstate="Runnable" seed="334230297" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000186" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1142" name="SurfaceClassifierTests" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001223" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1146" name="ClassifiesAxisAlignedNormals" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.ClassifiesAxisAlignedNormals" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000539" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1143" name="ClassifiesAxisAlignedNormals(1.0f,HorizontalUp)" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.ClassifiesAxisAlignedNormals(1.0f,HorizontalUp)" methodname="ClassifiesAxisAlignedNormals" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" seed="967704474" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000266" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1144" name="ClassifiesAxisAlignedNormals(-1.0f,HorizontalDown)" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.ClassifiesAxisAlignedNormals(-1.0f,HorizontalDown)" methodname="ClassifiesAxisAlignedNormals" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" seed="241420599" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1145" name="ClassifiesAxisAlignedNormals(0.0f,Vertical)" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.ClassifiesAxisAlignedNormals(0.0f,Vertical)" methodname="ClassifiesAxisAlignedNormals" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" seed="873289099" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000053" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1150" name="NaNNormalIsTreatedAsNoSurface" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.NaNNormalIsTreatedAsNoSurface" methodname="NaNNormalIsTreatedAsNoSurface" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" seed="1279681556" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000055" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1147" name="SlightlyTiltedFloorIsStillHorizontal" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.SlightlyTiltedFloorIsStillHorizontal" methodname="SlightlyTiltedFloorIsStillHorizontal" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" seed="301570591" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000061" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="SlightlyTiltedWallIsStillVertical" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.SlightlyTiltedWallIsStillVertical" methodname="SlightlyTiltedWallIsStillVertical" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" seed="633173202" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000084" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="SlopeBeyondToleranceIsNotHorizontal" fullname="OrdinalScale.Core.Tests.SurfaceClassifierTests.SlopeBeyondToleranceIsNotHorizontal" methodname="SlopeBeyondToleranceIsNotHorizontal" classname="OrdinalScale.Core.Tests.SurfaceClassifierTests" runstate="Runnable" seed="1200670257" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000065" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1151" name="SwingDetectorTests" fullname="OrdinalScale.Core.Tests.SwingDetectorTests" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.002527" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1153" name="BelowStartSpeedStaysIdle" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.BelowStartSpeedStaysIdle" methodname="BelowStartSpeedStaysIdle" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="1607353936" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000290" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1163" name="DuplicateTimestampDoesNotChangeState" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.DuplicateTimestampDoesNotChangeState" methodname="DuplicateTimestampDoesNotChangeState" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="1775491746" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000155" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1156" name="EndsOnlyAfterSlowForHoldTime" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.EndsOnlyAfterSlowForHoldTime" methodname="EndsOnlyAfterSlowForHoldTime" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="237641612" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000175" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="FirstSampleHasNoSpeed" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.FirstSampleHasNoSpeed" methodname="FirstSampleHasNoSpeed" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="231762929" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000080" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1161" name="JumpIsNotCountedAsSwing" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.JumpIsNotCountedAsSwing" methodname="JumpIsNotCountedAsSwing" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="2014743501" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1162" name="LongGapBetweenSamplesInterruptsTheSwing" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.LongGapBetweenSamplesInterruptsTheSwing" methodname="LongGapBetweenSamplesInterruptsTheSwing" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="368115358" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1158" name="MinimumSwingDurationDelaysTheEnd" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.MinimumSwingDurationDelaysTheEnd" methodname="MinimumSwingDurationDelaysTheEnd" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="1524266547" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1159" name="NextSwingGetsNextId" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.NextSwingGetsNextId" methodname="NextSwingGetsNextId" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="905833749" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000084" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1164" name="ResetStartsCountingFromZero" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.ResetStartsCountingFromZero" methodname="ResetStartsCountingFromZero" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="1455384118" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000116" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1157" name="ShortDipDoesNotSplitTheSwing" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.ShortDipDoesNotSplitTheSwing" methodname="ShortDipDoesNotSplitTheSwing" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="658835872" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000082" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1155" name="SpeedBetweenEndAndStartKeepsSwinging" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.SpeedBetweenEndAndStartKeepsSwinging" methodname="SpeedBetweenEndAndStartKeepsSwinging" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="1847531693" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1154" name="StartSpeedStartsASwingWithNewId" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.StartSpeedStartsASwingWithNewId" methodname="StartSpeedStartsASwingWithNewId" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="1088148472" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000108" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1160" name="TrackingLossEndsTheSwingAndRecoveryIsNotASwing" fullname="OrdinalScale.Core.Tests.SwingDetectorTests.TrackingLossEndsTheSwingAndRecoveryIsNotASwing" methodname="TrackingLossEndsTheSwingAndRecoveryIsNotASwing" classname="OrdinalScale.Core.Tests.SwingDetectorTests" runstate="Runnable" seed="70235789" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000146" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1165" name="SwordContactTests" fullname="OrdinalScale.Core.Tests.SwordContactTests" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.003759" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1176" name="BladeRadiusExtendsReach" fullname="OrdinalScale.Core.Tests.SwordContactTests.BladeRadiusExtendsReach" methodname="BladeRadiusExtendsReach" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="326240046" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1169" name="ClosestPointCanBeAnEndpoint" fullname="OrdinalScale.Core.Tests.SwordContactTests.ClosestPointCanBeAnEndpoint" methodname="ClosestPointCanBeAnEndpoint" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="827615022" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000062" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1182" name="ClosestToAxisClampsToTheAxisEnds" fullname="OrdinalScale.Core.Tests.SwordContactTests.ClosestToAxisClampsToTheAxisEnds" methodname="ClosestToAxisClampsToTheAxisEnds" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="239916801" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000228" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1181" name="ClosestToAxisFindsTheNearestPointOnTheBlade" fullname="OrdinalScale.Core.Tests.SwordContactTests.ClosestToAxisFindsTheNearestPointOnTheBlade" methodname="ClosestToAxisFindsTheNearestPointOnTheBlade" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="448161945" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1167" name="CrossingSegmentsHaveZeroDistance" fullname="OrdinalScale.Core.Tests.SwordContactTests.CrossingSegmentsHaveZeroDistance" methodname="CrossingSegmentsHaveZeroDistance" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1008030907" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000055" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1170" name="DegeneratePointSegmentsWork" fullname="OrdinalScale.Core.Tests.SwordContactTests.DegeneratePointSegmentsWork" methodname="DegeneratePointSegmentsWork" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1758733179" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1185" name="InvalidCapsuleIsRejected" fullname="OrdinalScale.Core.Tests.SwordContactTests.InvalidCapsuleIsRejected" methodname="InvalidCapsuleIsRejected" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1701375333" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000399" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1166" name="ParallelSegmentsDistance" fullname="OrdinalScale.Core.Tests.SwordContactTests.ParallelSegmentsDistance" methodname="ParallelSegmentsDistance" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="47488283" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000056" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1168" name="SkewSegmentsUseClosestInteriorPoints" fullname="OrdinalScale.Core.Tests.SwordContactTests.SkewSegmentsUseClosestInteriorPoints" methodname="SkewSegmentsUseClosestInteriorPoints" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="785255394" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000051" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1178" name="SweepCatchesABladeThatCrossesBetweenFrames" fullname="OrdinalScale.Core.Tests.SwordContactTests.SweepCatchesABladeThatCrossesBetweenFrames" methodname="SweepCatchesABladeThatCrossesBetweenFrames" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="11899023" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000104" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1179" name="SweepIgnoresUntrackedPreviousSample" fullname="OrdinalScale.Core.Tests.SwordContactTests.SweepIgnoresUntrackedPreviousSample" methodname="SweepIgnoresUntrackedPreviousSample" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1825592876" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000061" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1180" name="SweepThatStaysOutsideDoesNotTouch" fullname="OrdinalScale.Core.Tests.SwordContactTests.SweepThatStaysOutsideDoesNotTouch" methodname="SweepThatStaysOutsideDoesNotTouch" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="914770312" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000061" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1184" name="TryFindContactNeedsATrackedBlade" fullname="OrdinalScale.Core.Tests.SwordContactTests.TryFindContactNeedsATrackedBlade" methodname="TryFindContactNeedsATrackedBlade" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1614314232" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000308" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1183" name="TryFindContactReturnsWhereTheSweepFirstReachesTheBody" fullname="OrdinalScale.Core.Tests.SwordContactTests.TryFindContactReturnsWhereTheSweepFirstReachesTheBody" methodname="TryFindContactReturnsWhereTheSweepFirstReachesTheBody" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1243612429" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000210" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1177" name="UntrackedBladeNeverTouches" fullname="OrdinalScale.Core.Tests.SwordContactTests.UntrackedBladeNeverTouches" methodname="UntrackedBladeNeverTouches" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1035378294" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000060" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1175" name="WholeBodyIsOneHitVolume" fullname="OrdinalScale.Core.Tests.SwordContactTests.WholeBodyIsOneHitVolume" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000681" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1171" name="WholeBodyIsOneHitVolume(1.2f,True)" fullname="OrdinalScale.Core.Tests.SwordContactTests.WholeBodyIsOneHitVolume(1.2f,True)" methodname="WholeBodyIsOneHitVolume" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1483060091" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000341" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1172" name="WholeBodyIsOneHitVolume(0.1f,True)" fullname="OrdinalScale.Core.Tests.SwordContactTests.WholeBodyIsOneHitVolume(0.1f,True)" methodname="WholeBodyIsOneHitVolume" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="263695254" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000030" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1173" name="WholeBodyIsOneHitVolume(1.55f,True)" fullname="OrdinalScale.Core.Tests.SwordContactTests.WholeBodyIsOneHitVolume(1.55f,True)" methodname="WholeBodyIsOneHitVolume" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="26208909" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1174" name="WholeBodyIsOneHitVolume(1.7f,False)" fullname="OrdinalScale.Core.Tests.SwordContactTests.WholeBodyIsOneHitVolume(1.7f,False)" methodname="WholeBodyIsOneHitVolume" classname="OrdinalScale.Core.Tests.SwordContactTests" runstate="Runnable" seed="1636141589" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000033" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1186" name="SwordHitJudgeTests" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001875" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1187" name="ContactStartDuringSwingIsHit" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.ContactStartDuringSwingIsHit" methodname="ContactStartDuringSwingIsHit" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="117412840" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000177" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1188" name="ContactStartOutsideSwingIsNotHit" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.ContactStartOutsideSwingIsNotHit" methodname="ContactStartOutsideSwingIsNotHit" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="926715282" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000141" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1189" name="ContinuedContactNeverHitsEvenWhenSwingStarts" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.ContinuedContactNeverHitsEvenWhenSwingStarts" methodname="ContinuedContactNeverHitsEvenWhenSwingStarts" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="1688180283" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000129" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1194" name="ForgetClearsContactOfThatEnemy" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.ForgetClearsContactOfThatEnemy" methodname="ForgetClearsContactOfThatEnemy" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="2000879685" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000346" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1191" name="NewSwingAllowsAnotherHit" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.NewSwingAllowsAnotherHit" methodname="NewSwingAllowsAnotherHit" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="38453007" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000105" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1193" name="NoContactNeverHits" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.NoContactNeverHits" methodname="NoContactNeverHits" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="411877453" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000077" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1192" name="OneSwingCanHitEachEnemyOnce" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.OneSwingCanHitEachEnemyOnce" methodname="OneSwingCanHitEachEnemyOnce" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="1609542691" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000096" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1190" name="SecondContactInSameSwingIsAlreadyHit" fullname="OrdinalScale.Core.Tests.SwordHitJudgeTests.SecondContactInSameSwingIsAlreadyHit" methodname="SecondContactInSameSwingIsAlreadyHit" classname="OrdinalScale.Core.Tests.SwordHitJudgeTests" runstate="Runnable" seed="895417576" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1195" name="SwordStrikeScenarioTests" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.004329" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1196" name="FastSwingThroughBodyHitsOnce" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.FastSwingThroughBodyHitsOnce" methodname="FastSwingThroughBodyHitsOnce" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="1276160469" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000919" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1207" name="HigherStartThresholdTurnsTheSameMotionIntoAPress" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.HigherStartThresholdTurnsTheSameMotionIntoAPress" methodname="HigherStartThresholdTurnsTheSameMotionIntoAPress" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="1941733112" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000242" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1200" name="LeavingAndReenteringWithinOneSwingCountsOnce" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.LeavingAndReenteringWithinOneSwingCountsOnce" methodname="LeavingAndReenteringWithinOneSwingCountsOnce" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="2057508824" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000375" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1201" name="NextSwingAfterTheFirstEndsHitsAgain" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.NextSwingAfterTheFirstEndsHitsAgain" methodname="NextSwingAfterTheFirstEndsHitsAgain" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="1155838225" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1198" name="PressedThenMovedFastWithoutLeavingDoesNotHit" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.PressedThenMovedFastWithoutLeavingDoesNotHit" methodname="PressedThenMovedFastWithoutLeavingDoesNotHit" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="628264541" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000280" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1203" name="ReappearingInsideBodyAfterTrackingLossIsNotASwing" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.ReappearingInsideBodyAfterTrackingLossIsNotASwing" methodname="ReappearingInsideBodyAfterTrackingLossIsNotASwing" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="973527114" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1208" name="ResetClearsSwingAndContactHistory" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.ResetClearsSwingAndContactHistory" methodname="ResetClearsSwingAndContactHistory" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="1288665318" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000148" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1197" name="SlowPressDoesNotHit" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.SlowPressDoesNotHit" methodname="SlowPressDoesNotHit" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="2097378777" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000151" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1199" name="StayingInContactDuringSwingCountsOnce" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.StayingInContactDuringSwingCountsOnce" methodname="StayingInContactDuringSwingCountsOnce" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="219590627" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000104" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1202" name="SwingThatMissesTheBodyDoesNotHit" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.SwingThatMissesTheBodyDoesNotHit" methodname="SwingThatMissesTheBodyDoesNotHit" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="324659825" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000229" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1206" name="TenSeparateSwingsGiveTenHits" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.TenSeparateSwingsGiveTenHits" methodname="TenSeparateSwingsGiveTenHits" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="1201674904" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000318" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1204" name="TrackingJumpIntoBodyIsNotASwing" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.TrackingJumpIntoBodyIsNotASwing" methodname="TrackingJumpIntoBodyIsNotASwing" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="661609524" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1205" name="VeryFastSwingDoesNotPassThroughBody" fullname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests.VeryFastSwingDoesNotPassThroughBody" methodname="VeryFastSwingDoesNotPassThroughBody" classname="OrdinalScale.Core.Tests.SwordStrikeScenarioTests" runstate="Runnable" seed="784584672" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000174" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1209" name="SwordTuningTests" fullname="OrdinalScale.Core.Tests.SwordTuningTests" classname="OrdinalScale.Core.Tests.SwordTuningTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.001066" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1210" name="DefaultsMatchDesignDocument" fullname="OrdinalScale.Core.Tests.SwordTuningTests.DefaultsMatchDesignDocument" methodname="DefaultsMatchDesignDocument" classname="OrdinalScale.Core.Tests.SwordTuningTests" runstate="Runnable" seed="829404700" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000138" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1213" name="DescriptionContainsValuesForTheRecord" fullname="OrdinalScale.Core.Tests.SwordTuningTests.DescriptionContainsValuesForTheRecord" methodname="DescriptionContainsValuesForTheRecord" classname="OrdinalScale.Core.Tests.SwordTuningTests" runstate="Runnable" seed="1266503473" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000296" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1211" name="EndSpeedAboveStartSpeedIsRejected" fullname="OrdinalScale.Core.Tests.SwordTuningTests.EndSpeedAboveStartSpeedIsRejected" methodname="EndSpeedAboveStartSpeedIsRejected" classname="OrdinalScale.Core.Tests.SwordTuningTests" runstate="Runnable" seed="74633193" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000197" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1212" name="NonPositiveStartSpeedIsRejected" fullname="OrdinalScale.Core.Tests.SwordTuningTests.NonPositiveStartSpeedIsRejected" methodname="NonPositiveStartSpeedIsRejected" classname="OrdinalScale.Core.Tests.SwordTuningTests" runstate="Runnable" seed="1443027507" result="Passed" start-time="2026-11-20 06:44:50Z" end-time="2026-11-20 06:44:50Z" duration="0.000081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/macbook/Library/Application Support/GP-Yoshihiro/OrdinalScale/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

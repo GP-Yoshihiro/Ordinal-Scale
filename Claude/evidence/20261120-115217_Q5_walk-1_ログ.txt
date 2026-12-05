@@ -1,0 +1,24 @@
+# Quest 実機ログ（[OrdinalScale] の行とエラー・クラッシュの行のみ）
+# ラベル: walk-1／採取開始: 20261120-115217／パッケージ: com.gpyoshihiro.ordinalscale／剣の測定モード: なし
+# 機種: Quest 3／OS: UP1A.231005.007.A1
+# 生ログ（GitHub に入れない）: OrdinalScale/Builds/DeviceLogs/20261120-115217_Q5_walk-1_logcat_full.txt
+
+## 集計（記録票へ転記する数。Editor の結果からは推定しない）
+- 実行環境: なし
+- 敵の配置: なし
+- 剣の調整値: なし
+- 起動オプション: なし
+- 剣の測定モード: なし（測定モードの命中 0 回）
+- 剣の表示/非表示の切り替え: 0 回（うち非表示 0）
+- 剣（Q1）: 命中 0／振り 0／空振り 0／ゆっくり接触 0／同じ振りで再接触 0／触れ続け 0
+- 振りの終わり方: 減速 0／追跡の途切れ 0／位置の飛び 0／フレームの空き 0
+- 振りの最大刃先速度: なし
+- ゆっくり接触の刃先速度: なし
+- 命中時の刃先速度: なし
+- 敵HP（Q2）: 減少 0 回／撃破 0／決着後の命中を無視 0
+- 敵の行動（Q3）: 予備動作 0／被弾 0／回避 0／敗北 0
+- 2択（Q4）: パネル表示 0／再挑戦を選択 0／終了を選択 0／再挑戦の初期化 0／Application.Quit 0
+- エラー: Unity のエラー/例外 1 行／クラッシュ（Java・ネイティブ） 0 行
+
+## ログ
+11-20 11:52:18.646 E/Unity   (28057): java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~rSwt3IUZ9b0_8ZOsOHNxEQ==/com.gpyoshihiro.ordinalscale-yZozcmiH56SFicRBMA4s2w==/base.apk"],nativeLibraryDirectories=[/data/app/~~rSwt3IUZ9b0_8ZOsOHNxEQ==/com.gpyoshihiro.ordinalscale-yZozcmiH56SFicRBMA4s2w==/lib/arm64, /data/app/~~rSwt3IUZ9b0_8ZOsOHNxEQ==/com.gpyoshihiro.ordinalscale-yZozcmiH56SFicRBMA4s2w==/base.apk!/lib/arm64-v8a, /apex/com.meta.xr/priv-app/VrDriver/VrDriver.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]

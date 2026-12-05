@@ -1,0 +1,199 @@
+# Quest 実機ログ（[OrdinalScale] の行とエラー・クラッシュの行のみ）
+# ラベル: battle-2／採取開始: 20261120-114945／パッケージ: com.gpyoshihiro.ordinalscale／剣の測定モード: なし
+# 機種: Quest 3／OS: UP1A.231005.007.A1
+# 生ログ（GitHub に入れない）: OrdinalScale/Builds/DeviceLogs/20261120-114945_Q5_battle-2_logcat_full.txt
+
+## 集計（記録票へ転記する数。Editor の結果からは推定しない）
+- 実行環境: [OrdinalScale][Q0] 実行環境: XR (OpenXR Display)
+- 敵の配置: [OrdinalScale][Q0] 敵を正面に配置: dist=2.00m floorY=0.00 head=(0.06,1.44,-0.11) model=EnemyPlaceholder
+- 剣の調整値: [OrdinalScale][Q1] 剣の調整値（仮の値・Quest 実機で未確認）: start=1.5m/s end=0.6m/s hold=80ms minSwing=100ms jump=0.5m gap=100ms bladeR=0.02m sweep=0.05m x16（SwordTuning）
+- 起動オプション: [OrdinalScale][Q5] 起動オプション os_sword_practice=false（Intent あり）
+- 剣の測定モード: なし（測定モードの命中 0 回）
+- 剣の表示/非表示の切り替え: 1 回（うち非表示 0）
+- 剣（Q1）: 命中 13／振り 18／空振り 6／ゆっくり接触 0／同じ振りで再接触 14／触れ続け 26
+- 振りの終わり方: 減速 18／追跡の途切れ 0／位置の飛び 0／フレームの空き 0
+- 振りの最大刃先速度: 18件 最小1.66 最大18.00 m/s [1.66 18.00 6.88 5.45 5.60 6.33 1.82 10.49 6.41 8.32 3.66 2.23 10.42 1.89 5.36 5.63 1.69 3.02]
+- ゆっくり接触の刃先速度: なし
+- 命中時の刃先速度: 13件 最小1.96 最大6.41 m/s [3.60 2.51 4.44 5.57 3.91 6.41 3.52 1.96 3.63 5.25 5.61 3.02 4.21]
+- 敵HP（Q2）: 減少 13 回／撃破 1／決着後の命中を無視 0
+- 敵の行動（Q3）: 予備動作 8／被弾 8／回避 0／敗北 1
+- 2択（Q4）: パネル表示 2／再挑戦を選択 1／終了を選択 1／再挑戦の初期化 1／Application.Quit 1
+- エラー: Unity のエラー/例外 32 行／クラッシュ（Java・ネイティブ） 0 行
+
+## ログ
+11-20 11:49:46.616 E/Unity   (27419): java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~rSwt3IUZ9b0_8ZOsOHNxEQ==/com.gpyoshihiro.ordinalscale-yZozcmiH56SFicRBMA4s2w==/base.apk"],nativeLibraryDirectories=[/data/app/~~rSwt3IUZ9b0_8ZOsOHNxEQ==/com.gpyoshihiro.ordinalscale-yZozcmiH56SFicRBMA4s2w==/lib/arm64, /data/app/~~rSwt3IUZ9b0_8ZOsOHNxEQ==/com.gpyoshihiro.ordinalscale-yZozcmiH56SFicRBMA4s2w==/base.apk!/lib/arm64-v8a, /apex/com.meta.xr/priv-app/VrDriver/VrDriver.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
+11-20 11:49:52.457 I/Unity   (27419): [OrdinalScale][Q0] 実行環境: XR (OpenXR Display)
+11-20 11:49:52.481 E/Unity   (27419): Can't add component because class 'SphereCollider' doesn't exist!
+11-20 11:49:52.481 E/Unity   (27419): UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+11-20 11:49:52.481 E/Unity   (27419): OrdinalScale.Gameplay.Battle.BattleView:Awake()
+11-20 11:49:52.481 E/Unity   (27419): 
+11-20 11:49:52.481 E/Unity   (27419): [./Runtime/Misc/GameObjectUtility.cpp line -1236594624]
+11-20 11:49:52.481 E/Unity   (27419): 
+11-20 11:49:52.507 E/Unity   (27419): Can't add component because class 'CapsuleCollider' doesn't exist!
+11-20 11:49:52.507 E/Unity   (27419): UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+11-20 11:49:52.507 E/Unity   (27419): OrdinalScale.Gameplay.Combat.SwordPoseDebugView:CreateBladeVisual()
+11-20 11:49:52.507 E/Unity   (27419): OrdinalScale.Gameplay.Combat.SwordPoseDebugView:Awake()
+11-20 11:49:52.507 E/Unity   (27419): 
+11-20 11:49:52.507 E/Unity   (27419): [./Runtime/Misc/GameObjectUtility.cpp line -1236594576]
+11-20 11:49:52.507 E/Unity   (27419): 
+11-20 11:49:52.511 I/Unity   (27419): [OrdinalScale][Q1] 剣の調整値（仮の値・Quest 実機で未確認）: start=1.5m/s end=0.6m/s hold=80ms minSwing=100ms jump=0.5m gap=100ms bladeR=0.02m sweep=0.05m x16（SwordTuning）
+11-20 11:49:52.512 I/Unity   (27419): [OrdinalScale][Q2] 戦闘開始：撃破に必要な有効命中 10・プレイヤーHP 5（仮の値）
+11-20 11:49:52.512 I/Unity   (27419): [OrdinalScale][Q3] 敵の行動（仮の値・Quest 実機で未確認）: speed=0.5m/s range=1.2m reach=1.5m leash=1m windup=0.8s recover=2s start=1.5s
+11-20 11:49:52.522 I/Unity   (27419): [OrdinalScale][Q5] 起動オプション os_sword_practice=false（Intent あり）
+11-20 11:49:52.707 E/Unity   (27419): Can't add component because class 'SphereCollider' doesn't exist!
+11-20 11:49:52.707 E/Unity   (27419): UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+11-20 11:49:52.707 E/Unity   (27419): OrdinalScale.Gameplay.Battle.BattleChoiceUI:Build()
+11-20 11:49:52.707 E/Unity   (27419): 
+11-20 11:49:52.707 E/Unity   (27419): [./Runtime/Misc/GameObjectUtility.cpp line -1236594624]
+11-20 11:49:52.707 E/Unity   (27419): 
+11-20 11:49:52.726 I/Unity   (27419): [OrdinalScale][Q0] 剣: 表示（追跡中・ドラッグ中）
+11-20 11:49:52.726 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.72,0.51,0.60) len=0.90m 刃先最大速度=0.00m/s（直近2秒）
+11-20 11:49:52.727 I/Unity   (27419): [OrdinalScale][Q0] 追跡原点: mode=Floor supported=3 cameraOffsetY=0.00 floorY=0.00 headY=1.45
+11-20 11:49:53.189 I/Unity   (27419): [OrdinalScale][Q1] 振り#1 終了 最大1.66m/s 結果=空振り（接触なし）（減速） | 命中0 振り1 空振り1 ゆっくり接触0 同じ振りで再接触0 触れ続け0
+11-20 11:49:54.044 E/Unity   (27419): Can't add component because class 'CapsuleCollider' doesn't exist!
+11-20 11:49:54.044 E/Unity   (27419): UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+11-20 11:49:54.044 E/Unity   (27419): OrdinalScale.Gameplay.Placement.EnemyPlaceholder:Create(Color, Color)
+11-20 11:49:54.044 E/Unity   (27419): OrdinalScale.Gameplay.Placement.FixedEnemyPlacement:CreateEnemy()
+11-20 11:49:54.044 E/Unity   (27419): OrdinalScale.Gameplay.Placement.FixedEnemyPlacement:TryPlace(IARSpatialProvider)
+11-20 11:49:54.044 E/Unity   (27419): 
+11-20 11:49:54.044 E/Unity   (27419): [./Runtime/Misc/GameObjectUtility.cpp line -1236593536]
+11-20 11:49:54.044 E/Unity   (27419): 
+11-20 11:49:54.070 I/Unity   (27419): [OrdinalScale][Q1] 敵の当たり判定: 高さ1.60m 半径0.25m（仮モデル）
+11-20 11:49:54.071 I/Unity   (27419): [OrdinalScale][Q0] 敵を正面に配置: dist=2.00m floorY=0.00 head=(0.06,1.44,-0.11) model=EnemyPlaceholder
+11-20 11:49:55.045 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(1.09,0.83,0.51) len=0.90m 刃先最大速度=18.00m/s（直近2秒）
+11-20 11:49:56.156 I/Unity   (27419): [OrdinalScale][Q1] 振り#2 終了 最大18.00m/s 結果=空振り（接触なし）（減速） | 命中0 振り2 空振り2 ゆっくり接触0 同じ振りで再接触0 触れ続け0
+11-20 11:49:57.045 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(1.20,0.96,0.41) len=0.90m 刃先最大速度=5.33m/s（直近2秒）
+11-20 11:49:57.171 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:49:57.185 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 9/10（有効命中 1・振り#3）
+11-20 11:49:57.185 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#3 刃先3.60m/s | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触0 触れ続け0
+11-20 11:49:57.309 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：9フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触0 触れ続け1
+11-20 11:49:57.976 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 4/5（被弾 1）
+11-20 11:49:58.060 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#3で再接触（1振り1命中） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け1
+11-20 11:49:58.212 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：11フレーム触れ続け（追加の命中なし） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け2
+11-20 11:49:59.046 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(1.10,1.13,0.62) len=0.90m 刃先最大速度=6.55m/s（直近2秒）
+11-20 11:49:59.157 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#3で再接触（1振り1命中） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触2 触れ続け2
+11-20 11:49:59.754 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：43フレーム触れ続け（追加の命中なし） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触2 触れ続け3
+11-20 11:50:00.963 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#3で再接触（1振り1命中） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触3 触れ続け3
+11-20 11:50:01.060 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.26,1.15,0.71) len=0.90m 刃先最大速度=6.88m/s（直近2秒）
+11-20 11:50:01.074 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：8フレーム触れ続け（追加の命中なし） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触3 触れ続け4
+11-20 11:50:01.352 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#3で再接触（1振り1命中） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触4 触れ続け4
+11-20 11:50:01.630 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：20フレーム触れ続け（追加の命中なし） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触4 触れ続け5
+11-20 11:50:02.171 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#3で再接触（1振り1命中） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け5
+11-20 11:50:02.352 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：13フレーム触れ続け（追加の命中なし） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け6
+11-20 11:50:02.727 I/Unity   (27419): [OrdinalScale][Q1] 振り#3 終了 最大6.88m/s 結果=命中（減速） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け6
+11-20 11:50:03.073 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(-0.54,1.18,0.42) len=0.90m 刃先最大速度=4.26m/s（直近2秒）
+11-20 11:50:03.504 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 8/10（有効命中 2・振り#4）
+11-20 11:50:03.504 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#4 刃先2.51m/s | 命中2 振り4 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け6
+11-20 11:50:03.671 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：12フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中2 振り4 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け7
+11-20 11:50:04.199 I/Unity   (27419): [OrdinalScale][Q1] 振り#4 終了 最大5.45m/s 結果=命中（減速） | 命中2 振り4 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け7
+11-20 11:50:04.699 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 7/10（有効命中 3・振り#5）
+11-20 11:50:04.699 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#5 刃先4.44m/s | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け7
+11-20 11:50:04.865 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：12フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触5 触れ続け8
+11-20 11:50:05.073 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(-0.04,1.16,0.87) len=0.90m 刃先最大速度=5.45m/s（直近2秒）
+11-20 11:50:05.199 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#5で再接触（1振り1命中） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触6 触れ続け8
+11-20 11:50:05.379 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：13フレーム触れ続け（追加の命中なし） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触6 触れ続け9
+11-20 11:50:06.101 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#5で再接触（1振り1命中） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触7 触れ続け9
+11-20 11:50:06.282 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：13フレーム触れ続け（追加の命中なし） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触7 触れ続け10
+11-20 11:50:06.449 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#5で再接触（1振り1命中） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触8 触れ続け10
+11-20 11:50:06.616 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：12フレーム触れ続け（追加の命中なし） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触8 触れ続け11
+11-20 11:50:07.074 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(1.38,1.10,-0.46) len=0.90m 刃先最大速度=5.60m/s（直近2秒）
+11-20 11:50:07.088 I/Unity   (27419): [OrdinalScale][Q1] 振り#5 終了 最大5.60m/s 結果=命中（減速） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触8 触れ続け11
+11-20 11:50:08.296 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 6/10（有効命中 4・振り#6）
+11-20 11:50:08.296 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#6 刃先5.57m/s | 命中4 振り6 空振り2 ゆっくり接触0 同じ振りで再接触8 触れ続け11
+11-20 11:50:08.407 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：8フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中4 振り6 空振り2 ゆっくり接触0 同じ振りで再接触8 触れ続け12
+11-20 11:50:09.046 I/Unity   (27419): [OrdinalScale][Q1] 振り#6 終了 最大6.33m/s 結果=命中（減速） | 命中4 振り6 空振り2 ゆっくり接触0 同じ振りで再接触8 触れ続け12
+11-20 11:50:09.074 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(-0.49,1.14,0.47) len=0.90m 刃先最大速度=6.33m/s（直近2秒）
+11-20 11:50:09.657 I/Unity   (27419): [OrdinalScale][Q1] 振り#7 終了 最大1.82m/s 結果=空振り（接触なし）（減速） | 命中4 振り7 空振り3 ゆっくり接触0 同じ振りで再接触8 触れ続け12
+11-20 11:50:10.060 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 5/10（有効命中 5・振り#8）
+11-20 11:50:10.060 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#8 刃先3.91m/s | 命中5 振り8 空振り3 ゆっくり接触0 同じ振りで再接触8 触れ続け12
+11-20 11:50:10.171 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：8フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中5 振り8 空振り3 ゆっくり接触0 同じ振りで再接触8 触れ続け13
+11-20 11:50:10.630 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#8で再接触（1振り1命中） | 命中5 振り8 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け13
+11-20 11:50:10.699 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：5フレーム触れ続け（追加の命中なし） | 命中5 振り8 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け14
+11-20 11:50:11.074 I/Unity   (27419): [OrdinalScale][Q1] 振り#8 終了 最大10.49m/s 結果=命中（減速） | 命中5 振り8 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け14
+11-20 11:50:11.088 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(-0.48,1.29,0.38) len=0.90m 刃先最大速度=10.49m/s（直近2秒）
+11-20 11:50:11.907 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 4/10（有効命中 6・振り#9）
+11-20 11:50:11.907 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#9 刃先6.41m/s | 命中6 振り9 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け14
+11-20 11:50:12.074 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：12フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中6 振り9 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け15
+11-20 11:50:12.601 I/Unity   (27419): [OrdinalScale][Q1] 振り#9 終了 最大6.41m/s 結果=命中（減速） | 命中6 振り9 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け15
+11-20 11:50:13.088 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(1.35,0.85,-0.16) len=0.90m 刃先最大速度=6.41m/s（直近2秒）
+11-20 11:50:13.435 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 3/10（有効命中 7・振り#10）
+11-20 11:50:13.435 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#10 刃先3.52m/s | 命中7 振り10 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け15
+11-20 11:50:13.588 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：11フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中7 振り10 空振り3 ゆっくり接触0 同じ振りで再接触9 触れ続け16
+11-20 11:50:14.962 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#10で再接触（1振り1命中） | 命中7 振り10 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け16
+11-20 11:50:15.102 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.58,0.87,0.77) len=0.90m 刃先最大速度=8.32m/s（直近2秒）
+11-20 11:50:15.379 I/Unity   (27419): [OrdinalScale][Q1] 振り#10 終了 最大8.32m/s 結果=命中（減速） | 命中7 振り10 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け16
+11-20 11:50:16.254 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：93フレーム触れ続け（追加の命中なし） | 命中7 振り11 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け17
+11-20 11:50:16.754 I/Unity   (27419): [OrdinalScale][Q1] 振り#11 終了 最大3.66m/s 結果=接触したが命中なし（触れ続け）（減速） | 命中7 振り11 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け17
+11-20 11:50:16.823 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:50:17.115 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.54,0.96,0.46) len=0.90m 刃先最大速度=4.21m/s（直近2秒）
+11-20 11:50:17.143 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 2/10（有効命中 8・振り#12）
+11-20 11:50:17.143 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#12 刃先1.96m/s | 命中8 振り12 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け17
+11-20 11:50:17.504 I/Unity   (27419): [OrdinalScale][Q1] 振り#12 終了 最大2.23m/s 結果=命中（減速） | 命中8 振り12 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け17
+11-20 11:50:17.532 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：28フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中8 振り12 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け18
+11-20 11:50:17.629 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 3/5（被弾 2）
+11-20 11:50:18.421 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 1/10（有効命中 9・振り#13）
+11-20 11:50:18.422 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#13 刃先3.63m/s | 命中9 振り13 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け18
+11-20 11:50:18.560 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：10フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中9 振り13 空振り3 ゆっくり接触0 同じ振りで再接触10 触れ続け19
+11-20 11:50:19.129 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(1.36,0.87,-0.87) len=0.90m 刃先最大速度=5.41m/s（直近2秒）
+11-20 11:50:19.642 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:50:19.976 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#13で再接触（1振り1命中） | 命中9 振り13 空振り3 ゆっくり接触0 同じ振りで再接触11 触れ続け19
+11-20 11:50:20.074 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：7フレーム触れ続け（追加の命中なし） | 命中9 振り13 空振り3 ゆっくり接触0 同じ振りで再接触11 触れ続け20
+11-20 11:50:20.448 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 2/5（被弾 3）
+11-20 11:50:20.588 I/Unity   (27419): [OrdinalScale][Q1] 振り#13 終了 最大10.42m/s 結果=命中（減速） | 命中9 振り13 空振り3 ゆっくり接触0 同じ振りで再接触11 触れ続け20
+11-20 11:50:21.060 I/Unity   (27419): [OrdinalScale][Q1] 振り#14 終了 最大1.89m/s 結果=空振り（接触なし）（減速） | 命中9 振り14 空振り4 ゆっくり接触0 同じ振りで再接触11 触れ続け20
+11-20 11:50:21.129 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(-0.52,0.81,0.44) len=0.90m 刃先最大速度=10.42m/s（直近2秒）
+11-20 11:50:21.352 I/Unity   (27419): [OrdinalScale][Q2] 撃破：有効命中 10 回（ラウンド 1）。「終了」「再挑戦」を選べます
+11-20 11:50:21.352 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 0/10（有効命中 10・振り#15）
+11-20 11:50:21.353 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#15 刃先5.25m/s | 命中10 振り15 空振り4 ゆっくり接触0 同じ振りで再接触11 触れ続け20
+11-20 11:50:21.353 I/Unity   (27419): [OrdinalScale][Q4] 2択パネルを表示（左=終了・右=再挑戦。剣先で指してトリガー。表示から0.6秒後に選べる）
+11-20 11:50:23.129 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.27,0.38,0.53) len=0.90m 刃先最大速度=8.19m/s（直近2秒）
+11-20 11:50:23.740 I/Unity   (27419): [OrdinalScale][Q4] 2択：再挑戦を選択（剣先で指してトリガー／Editor はクリック）
+11-20 11:50:23.741 I/Unity   (27419): [OrdinalScale][Q1] 剣の判定と回数を初期化しました。
+11-20 11:50:23.741 I/Unity   (27419): [OrdinalScale][Q3] 再挑戦：ラウンド 2。敵HP 10/10・プレイヤーHP 5/5・剣の判定・敵の行動を初期化
+11-20 11:50:24.755 I/Unity   (27419): [OrdinalScale][Q0] 敵を正面に配置: dist=2.00m floorY=0.00 head=(0.02,1.43,-0.31) model=EnemyPlaceholder
+11-20 11:50:24.935 I/Unity   (27419): [OrdinalScale][Q1] 振り#1 終了 最大5.36m/s 結果=空振り（接触なし）（減速） | 命中0 振り1 空振り1 ゆっくり接触0 同じ振りで再接触0 触れ続け0
+11-20 11:50:25.143 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.46,0.29,0.41) len=0.90m 刃先最大速度=5.66m/s（直近2秒）
+11-20 11:50:27.143 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.80,0.41,0.46) len=0.90m 刃先最大速度=1.45m/s（直近2秒）
+11-20 11:50:27.560 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:50:28.365 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 4/5（被弾 1）
+11-20 11:50:29.157 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.67,0.40,0.60) len=0.90m 刃先最大速度=0.79m/s（直近2秒）
+11-20 11:50:30.379 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:50:31.157 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.71,0.40,0.57) len=0.90m 刃先最大速度=0.26m/s（直近2秒）
+11-20 11:50:31.185 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 3/5（被弾 2）
+11-20 11:50:32.365 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 9/10（有効命中 1・振り#2）
+11-20 11:50:32.366 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#2 刃先5.61m/s | 命中1 振り2 空振り1 ゆっくり接触0 同じ振りで再接触0 触れ続け0
+11-20 11:50:32.490 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：9フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中1 振り2 空振り1 ゆっくり接触0 同じ振りで再接触0 触れ続け1
+11-20 11:50:33.018 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#2で再接触（1振り1命中） | 命中1 振り2 空振り1 ゆっくり接触0 同じ振りで再接触1 触れ続け1
+11-20 11:50:33.157 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：10フレーム触れ続け（追加の命中なし） | 命中1 振り2 空振り1 ゆっくり接触0 同じ振りで再接触1 触れ続け2
+11-20 11:50:33.171 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.90,0.91,0.85) len=0.90m 刃先最大速度=5.63m/s（直近2秒）
+11-20 11:50:33.198 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:50:33.990 I/Unity   (27419): [OrdinalScale][Q1] 振り#2 終了 最大5.63m/s 結果=命中（減速） | 命中1 振り2 空振り1 ゆっくり接触0 同じ振りで再接触1 触れ続け2
+11-20 11:50:34.004 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 2/5（被弾 3）
+11-20 11:50:34.240 I/Unity   (27419): [OrdinalScale][Q1] 振り#3 終了 最大1.69m/s 結果=空振り（接触なし）（減速） | 命中1 振り3 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け2
+11-20 11:50:34.685 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 8/10（有効命中 2・振り#4）
+11-20 11:50:34.685 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#4 刃先3.02m/s | 命中2 振り4 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け2
+11-20 11:50:34.893 I/Unity   (27419): [OrdinalScale][Q1] 振り#4 終了 最大3.02m/s 結果=命中（減速） | 命中2 振り4 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け2
+11-20 11:50:35.185 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.52,0.92,0.93) len=0.90m 刃先最大速度=4.05m/s（直近2秒）
+11-20 11:50:35.782 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：79フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中2 振り5 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け3
+11-20 11:50:36.018 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:50:36.685 I/Unity   (27419): [OrdinalScale][Q2] 敵HP 7/10（有効命中 3・振り#5）
+11-20 11:50:36.685 I/Unity   (27419): [OrdinalScale][Q1] 命中 振り#5 刃先4.21m/s | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け3
+11-20 11:50:36.824 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 1/5（被弾 4）
+11-20 11:50:37.185 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(0.55,0.48,0.91) len=0.90m 刃先最大速度=6.60m/s（直近2秒）
+11-20 11:50:37.351 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：48フレーム触れ続け（追加の命中なし）・この接触で命中済み | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触1 触れ続け4
+11-20 11:50:38.573 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#5で再接触（1振り1命中） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触2 触れ続け4
+11-20 11:50:38.796 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：16フレーム触れ続け（追加の命中なし） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触2 触れ続け5
+11-20 11:50:38.851 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃の予備動作（0.8秒後に攻撃。下がれば避けられる）
+11-20 11:50:39.198 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(-0.21,0.83,0.89) len=0.90m 刃先最大速度=6.54m/s（直近2秒）
+11-20 11:50:39.281 I/Unity   (27419): [OrdinalScale][Q1] 不命中：同じ振り#5で再接触（1振り1命中） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触3 触れ続け5
+11-20 11:50:39.406 I/Unity   (27419): [OrdinalScale][Q1] 接触終了：9フレーム触れ続け（追加の命中なし） | 命中3 振り5 空振り2 ゆっくり接触0 同じ振りで再接触3 触れ続け6
+11-20 11:50:39.657 I/Unity   (27419): [OrdinalScale][Q3] 敗北：被弾 5 回・敵HP 7/10（ラウンド 2）。「終了」「再挑戦」を選べます
+11-20 11:50:39.657 I/Unity   (27419): [OrdinalScale][Q3] 敵の攻撃が命中：プレイヤーHP 0/5（被弾 5）
+11-20 11:50:39.658 I/Unity   (27419): [OrdinalScale][Q4] 2択パネルを表示（左=終了・右=再挑戦。剣先で指してトリガー。表示から0.6秒後に選べる）
+11-20 11:50:41.199 I/Unity   (27419): [OrdinalScale][Q0] 剣 tip=(-0.13,0.85,0.90) len=0.90m 刃先最大速度=6.48m/s（直近2秒）
+11-20 11:50:41.670 I/Unity   (27419): [OrdinalScale][Q4] 2択：終了を選択（剣先で指してトリガー／Editor はクリック）
+11-20 11:50:41.671 I/Unity   (27419): [OrdinalScale][Q2] 終了要求：Application.Quit を呼びます
+11-20 11:50:41.929 E/Unity   (27419): [XR] [OpenXR Meta] [XrFuncTable] Failed to look up OpenXR function because instanceProcAddr is null.
+11-20 11:50:41.929 E/Unity   (27419): [XR] [OpenXR Meta] [XrFuncTable] Failed to look up xrStopColocationDiscoveryMETA
+11-20 11:50:41.929 E/Unity   (27419): [XR] [OpenXR Meta] [XrFuncTable] Failed to look up OpenXR function because instanceProcAddr is null.
+11-20 11:50:41.929 E/Unity   (27419): [XR] [OpenXR Meta] [XrFuncTable] Failed to look up xrStopColocationDiscoveryMETA
