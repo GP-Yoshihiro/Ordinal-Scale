@@ -246,6 +246,16 @@ speeds() {
         }'
 }
 
+# 振りの終了行の「長さ0.42秒」から 件数・中央値・1秒超の件数・最長 を出す（長さを出す前の APK のログでは「なし」）
+lengths() {
+    grep -F '終了 最大' "$1" | sed -n 's/.*長さ\([0-9][0-9.]*\)秒.*/\1/p' | sort -n | awk '
+        { v[NR] = $1; if ($1 > 1) over++ }
+        END {
+            if (NR == 0) { print "なし"; exit }
+            printf "%d件 中央%.2f 最長%.2f 秒（1秒超 %d件）\n", NR, v[int((NR + 1) / 2)], v[NR], over
+        }'
+}
+
 summarize() {
     [ -f "$1" ] || die "ログがありません: $1"
     # logcat の行（「10-24 12:34:56.789 I/Unity …」）だけを数える。保存済みの証拠ファイルの集計欄を数え直さないため
@@ -262,6 +272,7 @@ summarize() {
     echo "- 剣（Q1）: 命中 $(count '[Q1] 命中 振り#' "$f")／振り $(count '終了 最大' "$f")／空振り $(count '結果=空振り' "$f")／ゆっくり接触 $(count '不命中：ゆっくり接触' "$f")／同じ振りで再接触 $(count '不命中：同じ振り' "$f")／触れ続け $(count '触れ続け（追加の命中なし）' "$f")"
     echo "- 振りの終わり方: 減速 $(count '（減速）' "$f")／追跡の途切れ $(count '（追跡の途切れ' "$f")／位置の飛び $(count '（位置の飛び）' "$f")／フレームの空き $(count '（フレームの間隔の空き）' "$f")"
     echo "- 振りの最大刃先速度: $(speeds '終了 最大' '最大' "$f")"
+    echo "- 振りの長さ: $(lengths "$f")"
     echo "- ゆっくり接触の刃先速度: $(speeds '不命中：ゆっくり接触' '刃先' "$f")"
     echo "- 命中時の刃先速度: $(speeds '[Q1] 命中 振り#' '刃先' "$f")"
     echo "- 敵HP（Q2）: 減少 $(count '[Q2] 敵HP' "$f") 回／撃破 $(count '[Q2] 撃破' "$f")／決着後の命中を無視 $(count '決着後の命中を無視' "$f")"
@@ -281,6 +292,7 @@ scene_summary() {
     awk -v tag="$TAG[場面] " '
         # 一覧はログの表記のまま、最小・最大は数値で比べる
         function num(s, key) { sub(".*" key, "", s); sub(/m\/s.*/, "", s); return s }
+        function sec(s) { if (!index(s, "長さ")) return ""; sub(/.*長さ/, "", s); sub(/秒.*/, "", s); return s }
         function add(kind, v) { n[kind]++; if (n[kind] <= 30) list[kind] = list[kind] (n[kind] > 1 ? " " : "") v
             if (n[kind] == 1 || v + 0 < mn[kind]) mn[kind] = v + 0; if (n[kind] == 1 || v + 0 > mx[kind]) mx[kind] = v + 0 }
         function sp(kind) { if (n[kind] == 0) return "なし"
@@ -290,14 +302,16 @@ scene_summary() {
             printf "### %s（%s〜）\n", (name == "" ? "（最初の目印より前）" : name), start
             printf "- 振り %d（空振り %d）／命中 %d／ゆっくり接触 %d／同じ振りで再接触 %d／触れ続け %d／追跡の途切れ %d／位置の飛び %d\n", swings, whiff, hits, slow, again, keep, lost, jump
             printf "- 振りの最大刃先速度: %s\n", sp("swing")
+            if (nlen > 0) printf "- 振りの長さ: %d件 最長%.2f 秒（1秒超 %d件） [%s%s]\n", nlen, maxlen, overlen, lens, (nlen > 30 ? " …" : "")
             printf "- ゆっくり接触の刃先速度: %s\n", sp("slow")
             printf "- 命中時の刃先速度: %s\n", sp("hit")
-            swings = whiff = hits = slow = again = keep = lost = jump = 0
+            swings = whiff = hits = slow = again = keep = lost = jump = nlen = maxlen = overlen = 0; lens = ""
             delete n; delete list; delete mn; delete mx
         }
         NR == 1 { start = substr($2, 1, 8) }
         index($0, tag) { flush(); name = substr($0, index($0, tag) + length(tag)); start = substr($2, 1, 8); next }
-        index($0, "終了 最大") { swings++; add("swing", num($0, "最大")); if (index($0, "結果=空振り")) whiff++ }
+        index($0, "終了 最大") { swings++; add("swing", num($0, "最大")); if (index($0, "結果=空振り")) whiff++
+            l = sec($0); if (l != "") { nlen++; if (nlen <= 30) lens = lens (nlen > 1 ? " " : "") l; if (l + 0 > maxlen) maxlen = l + 0; if (l + 0 > 1) overlen++ } }
         index($0, "[Q1] 命中 振り#") { hits++; add("hit", num($0, "刃先")) }
         index($0, "不命中：ゆっくり接触") { slow++; add("slow", num($0, "刃先")) }
         index($0, "不命中：同じ振り") { again++ }

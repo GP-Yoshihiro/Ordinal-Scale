@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SwordTuning
   m_EditorClassIdentifier: OrdinalScale.Gameplay::OrdinalScale.Gameplay.Combat.SwordTuningAsset
   swingStartSpeed: 1.5
-  swingEndSpeed: 0.6
-  swingEndHoldMs: 80
+  swingEndSpeed: 1
+  swingEndHoldMs: 150
   minSwingMs: 100
   maxTipStepMeters: 0.5
   maxSampleGapMs: 100

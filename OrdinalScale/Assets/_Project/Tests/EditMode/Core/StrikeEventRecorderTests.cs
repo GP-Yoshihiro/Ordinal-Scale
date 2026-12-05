@@ -151,6 +151,18 @@ namespace OrdinalScale.Core.Tests
         }
 
         [Test]
+        public void SwingEndedCarriesSwingLengthIntoTheLog()
+        {
+            Feed(Started(1), HitVerdict.NoContact);
+            Feed(new SwingState(SwingPhase.Ended, 1, 0f, true, SwingBreak.SlowedDown, 0.42), HitVerdict.NoContact);
+            var end = Last(StrikeEventKind.SwingEnded);
+            Assert.That(end.SwingSeconds, Is.EqualTo(0.42).Within(1e-9));
+            // 集計スクリプトは「終了 最大」の後の数値を速さとして読むので、長さは末尾に付ける
+            Assert.That(StrikeMessages.Describe(end), Does.StartWith("振り#1 終了 最大"));
+            Assert.That(StrikeMessages.Describe(end), Does.EndWith(" 長さ0.42秒"));
+        }
+
+        [Test]
         public void ProcessAppendsWithoutClearingAndReturnsCount()
         {
             _events.Add(new StrikeEvent(StrikeEventKind.Hit, 99, 0f));

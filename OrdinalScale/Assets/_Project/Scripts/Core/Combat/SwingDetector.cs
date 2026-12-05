@@ -1,3 +1,5 @@
+using System;
+
 namespace OrdinalScale.Core.Combat
 {
     /// <summary>このフレームで振りの状態がどう変わったか。</summary>
@@ -43,16 +45,21 @@ namespace OrdinalScale.Core.Combat
 
         public SwingBreak Break { get; }
 
+        /// <summary>Ended のとき、振りの開始から終了までの秒数（ログで振りの区切りを確かめるため）。それ以外は0。</summary>
+        public double SwingSeconds { get; }
+
         /// <summary>このフレームが振り中か（命中の条件 C1）。Started と Swinging のとき true。</summary>
         public bool IsSwinging => Phase == SwingPhase.Started || Phase == SwingPhase.Swinging;
 
-        public SwingState(SwingPhase phase, int swingId, float tipSpeed, bool hasSpeed, SwingBreak swingBreak)
+        public SwingState(SwingPhase phase, int swingId, float tipSpeed, bool hasSpeed, SwingBreak swingBreak,
+            double swingSeconds = 0)
         {
             Phase = phase;
             SwingId = swingId;
             TipSpeed = tipSpeed;
             HasSpeed = hasSpeed;
             Break = swingBreak;
+            SwingSeconds = swingSeconds;
         }
     }
 
@@ -91,7 +98,7 @@ namespace OrdinalScale.Core.Combat
             if (!sample.IsTracked)
             {
                 _hasPrevious = false;
-                return Interrupt(SwingBreak.TrackingLost);
+                return Interrupt(SwingBreak.TrackingLost, sample.Time);
             }
 
             if (!_hasPrevious)
@@ -99,7 +106,7 @@ namespace OrdinalScale.Core.Combat
                 // 追跡の開始・復帰直後の1サンプルは速さを決められない。この位置から次のサンプルとの差を見る
                 _previous = sample;
                 _hasPrevious = true;
-                return Interrupt(SwingBreak.None);
+                return Interrupt(SwingBreak.None, sample.Time);
             }
 
             var previous = _previous;
@@ -112,10 +119,10 @@ namespace OrdinalScale.Core.Combat
                 return Current(SwingPhase.Idle, 0f, false, SwingBreak.None);
             }
 
-            if (dt > _tuning.MaxSampleGapSeconds) return Interrupt(SwingBreak.Gap);
+            if (dt > _tuning.MaxSampleGapSeconds) return Interrupt(SwingBreak.Gap, sample.Time);
 
-            if (!BladeSample.TryTipSpeed(previous, sample, out var speed)) return Interrupt(SwingBreak.TrackingLost);
-            if (speed * dt > _tuning.MaxTipStepMeters) return Interrupt(SwingBreak.Jump);
+            if (!BladeSample.TryTipSpeed(previous, sample, out var speed)) return Interrupt(SwingBreak.TrackingLost, sample.Time);
+            if (speed * dt > _tuning.MaxTipStepMeters) return Interrupt(SwingBreak.Jump, sample.Time);
 
             if (!_swinging)
             {
@@ -143,7 +150,7 @@ namespace OrdinalScale.Core.Combat
             {
                 _swinging = false;
                 _slowSince = -1;
-                return new SwingState(SwingPhase.Ended, _swingId, speed, true, SwingBreak.SlowedDown);
+                return new SwingState(SwingPhase.Ended, _swingId, speed, true, SwingBreak.SlowedDown, swingFor);
             }
 
             return new SwingState(SwingPhase.Swinging, _swingId, speed, true, SwingBreak.None);
@@ -158,13 +165,13 @@ namespace OrdinalScale.Core.Combat
             _slowSince = -1;
         }
 
-        private SwingState Interrupt(SwingBreak reason)
+        private SwingState Interrupt(SwingBreak reason, double time)
         {
             if (_swinging)
             {
                 _swinging = false;
                 _slowSince = -1;
-                return new SwingState(SwingPhase.Ended, _swingId, 0f, false, reason);
+                return new SwingState(SwingPhase.Ended, _swingId, 0f, false, reason, Math.Max(0, time - _swingStartTime));
             }
 
             return new SwingState(SwingPhase.Idle, _swingId, 0f, false, reason);

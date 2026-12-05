@@ -54,9 +54,12 @@ namespace OrdinalScale.Core.Combat
         /// <summary>ContactEnded のとき、その接触で命中していたか。</summary>
         public bool ContactHadHit { get; }
 
+        /// <summary>SwingEnded のとき、振りの開始から終了までの秒数。</summary>
+        public double SwingSeconds { get; }
+
         public StrikeEvent(StrikeEventKind kind, int swingId, float speed,
             SwingOutcome outcome = SwingOutcome.None, SwingBreak swingBreak = SwingBreak.None,
-            int contactFrames = 0, bool contactHadHit = false)
+            int contactFrames = 0, bool contactHadHit = false, double swingSeconds = 0)
         {
             Kind = kind;
             SwingId = swingId;
@@ -65,6 +68,7 @@ namespace OrdinalScale.Core.Combat
             Break = swingBreak;
             ContactFrames = contactFrames;
             ContactHadHit = contactHadHit;
+            SwingSeconds = swingSeconds;
         }
     }
 
@@ -158,7 +162,8 @@ namespace OrdinalScale.Core.Combat
                 _swinging = false;
                 var outcome = _swingHit ? SwingOutcome.Hit : _swingTouched ? SwingOutcome.ContactWithoutHit : SwingOutcome.Whiff;
                 if (outcome == SwingOutcome.Whiff) Whiffs++;
-                output.Add(new StrikeEvent(StrikeEventKind.SwingEnded, swing.SwingId, _swingPeak, outcome, swing.Break));
+                output.Add(new StrikeEvent(StrikeEventKind.SwingEnded, swing.SwingId, _swingPeak, outcome, swing.Break,
+                    swingSeconds: swing.SwingSeconds));
             }
 
             return output.Count - before;
@@ -193,7 +198,7 @@ namespace OrdinalScale.Core.Combat
                 case StrikeEventKind.SwingStarted:
                     return $"振り#{e.SwingId} 開始 刃先{e.Speed:0.00}m/s";
                 case StrikeEventKind.SwingEnded:
-                    return $"振り#{e.SwingId} 終了 最大{e.Speed:0.00}m/s 結果={DescribeOutcome(e.Outcome)}（{DescribeBreak(e.Break)}）";
+                    return $"振り#{e.SwingId} 終了 最大{e.Speed:0.00}m/s 結果={DescribeOutcome(e.Outcome)}（{DescribeBreak(e.Break)}） 長さ{e.SwingSeconds:0.00}秒";
                 case StrikeEventKind.Hit:
                     return $"命中 振り#{e.SwingId} 刃先{e.Speed:0.00}m/s";
                 case StrikeEventKind.SlowContact:
