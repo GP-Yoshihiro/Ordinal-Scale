@@ -6,6 +6,7 @@
 #   tools/quest/quest_device.sh install [APK]      SHA-256 を表示して adb install -r
 #   tools/quest/quest_device.sh run <ラベル> [--practice]
 #                                                  ログを消去 → アプリを起動し直す → Ctrl-C までログ採取 → 集計
+#                                                  採取中に場面の番号（例 B3）を打って Enter で、目印をログに入れる（集計が場面別にも分かれる）
 #                                                  --practice：剣の測定モード（敵は動かず攻撃せず、HP を減らさない。受入には使わない）
 #   tools/quest/quest_device.sh summary <ログ>     採取済みログの集計だけを表示
 #   tools/quest/quest_device.sh running            アプリのプロセスが残っているか（「終了」の確認）
@@ -67,7 +68,7 @@ device_state() {
 require_device() {
     local s
     s="$(device_state)"
-    [ "$s" = "device" ] || die "端末が使える状態ではありません（状態: $s）。先に「$0 check」を実行してください"
+    [ "$s" = "device" ] || die "端末が使える状態ではありません（状態: ${s}）。先に「$0 check」を実行してください"
 }
 
 prop() { "$ADB_BIN" shell getprop "$1" 2>/dev/null | tr -d '\r'; }
@@ -84,7 +85,7 @@ cmd_check() {
             echo "OS: build=$(prop ro.build.display.id) incremental=$(prop ro.build.version.incremental) Android=$(prop ro.build.version.release)"
             echo "電池: $("$ADB_BIN" shell dumpsys battery 2>/dev/null | tr -d '\r' | awk -F': ' '/level/ {print $2 "%"; exit}')"
             if "$ADB_BIN" shell pm path "$PACKAGE" 2>/dev/null | grep -q package:; then
-                echo "アプリ: 導入済み（$PACKAGE）"
+                echo "アプリ: 導入済み（${PACKAGE}）"
             else
                 echo "アプリ: 未導入（次は「$0 install」）"
             fi
@@ -107,7 +108,7 @@ cmd_check() {
 
 cmd_install() {
     local apk="${1:-$DEFAULT_APK}"
-    [ -f "$apk" ] || die "APK がありません: $apk（Unity のメニュー OrdinalScale > Quest MR > 5 で作る）"
+    [ -f "$apk" ] || die "APK がありません: ${apk}（Unity のメニュー OrdinalScale > Quest MR > 5 で作る）"
     require_device
     echo "APK: $apk"
     echo "SHA-256: $(sha256_of "$apk")（記録票の「APK識別子」に転記）"
@@ -135,6 +136,19 @@ start_app() {
         *Error*|*error:*) echo "$out" >&2; return 1 ;;
     esac
     echo "起動: $activity$([ "$practice" = 1 ] && echo "（剣の測定モード）")"
+}
+
+# 段階 B などの場面の区切りを、端末の logcat に目印の行（[OrdinalScale][場面] B3）として入れる。
+# アプリのログと同じ時計・同じ流れに入るので、集計で目印ごとに分けられる
+mark_scene() {
+    local scene
+    scene="$(printf '%s' "$1" | tr -d ' \t\r')"
+    [ -n "$scene" ] || return 0
+    case "$scene" in
+        *[!A-Za-z0-9_#.-]*) echo "目印は英数字・_・#・.・- だけにしてください（例 B3、B3-2）: $scene" >&2; return 0 ;;
+    esac
+    "$ADB_BIN" shell log -p i -t Unity "'$TAG[場面] $scene'" >/dev/null 2>&1 \
+        || echo "目印を端末へ送れませんでした（端末の接続を確認）: $scene" >&2
 }
 
 cmd_run() {
@@ -171,15 +185,30 @@ cmd_run() {
         die "アプリを起動できませんでした"
     fi
     echo "ログ採取中（[OrdinalScale] とエラーの行をここに表示）… 確認が終わったら Ctrl-C（アプリは止めない）"
-    # Ctrl-C で表示が止まったら logcat も止める（端末が外れて logcat が先に終わっても Ctrl-C まで待つ）
-    tail -n +1 -f "$raw" | grep --line-buffered -E "$KEEP_PATTERN"
+    if [ -t 0 ]; then
+        echo "場面の目印：場面の番号（例 B3）を打って Enter。表示に「[場面] B3」が出れば記録された（集計は目印ごとにも分かれる）"
+        # 表示は背景で流し、手前で目印の入力を受ける。背景のコマンドは SIGINT を受けないので、Ctrl-C は trap で受けて止める。
+        # bash 3.2 の read は trap の後も待ち続けるため、1秒ごとに止める旗を確かめる（端末の入力は Enter まで届かないので打ちかけは失われない）
+        tail -n +1 -f "$raw" | grep --line-buffered -E "$KEEP_PATTERN" &
+        RUN_STOP=0
+        trap "RUN_STOP=1" INT TERM
+        local line
+        while [ "$RUN_STOP" = 0 ]; do
+            IFS= read -r -t 1 line || continue
+            mark_scene "$line"
+        done
+        pkill -P $$ -x tail 2>/dev/null
+    else
+        # Ctrl-C で表示が止まったら logcat も止める（端末が外れて logcat が先に終わっても Ctrl-C まで待つ）
+        tail -n +1 -f "$raw" | grep --line-buffered -E "$KEEP_PATTERN"
+    fi
     kill "$logcat_pid" 2>/dev/null
     wait "$logcat_pid" 2>/dev/null
     trap - INT TERM
 
     {
         echo "# Quest 実機ログ（[OrdinalScale] の行とエラー・クラッシュの行のみ）"
-        echo "# ラベル: $label／採取開始: $stamp／パッケージ: $PACKAGE／剣の測定モード: $([ "$practice" = 1 ] && echo あり || echo なし)"
+        echo "# ラベル: ${label}／採取開始: ${stamp}／パッケージ: ${PACKAGE}／剣の測定モード: $([ "$practice" = 1 ] && echo あり || echo なし)"
         echo "# 機種: $(prop ro.product.model)／OS: $(prop ro.build.display.id)"
         echo "# 生ログ（GitHub に入れない）: OrdinalScale/Builds/DeviceLogs/$(basename "$raw")"
         echo
@@ -239,14 +268,51 @@ summarize() {
     echo "- 敵の行動（Q3）: 予備動作 $(count '敵の攻撃の予備動作' "$f")／被弾 $(count '敵の攻撃が命中' "$f")／回避 $(count '敵の攻撃を回避' "$f")／敗北 $(count '[Q3] 敗北' "$f")"
     echo "- 2択（Q4）: パネル表示 $(count '2択パネルを表示' "$f")／再挑戦を選択 $(count '2択：再挑戦を選択' "$f")／終了を選択 $(count '2択：終了を選択' "$f")／再挑戦の初期化 $(count '[Q3] 再挑戦' "$f")／Application.Quit $(count 'Application.Quit を呼びます' "$f")"
     echo "- エラー: Unity のエラー/例外 $(grep -E -c 'E/Unity|Exception' "$f" || true) 行／クラッシュ（Java・ネイティブ） $(grep -E -c 'E/AndroidRuntime|F/libc|E/DEBUG|FATAL' "$f" || true) 行"
+    scene_summary "$f"
     rm -f "$f"
+}
+
+# 場面の目印（mark_scene）があれば、目印から次の目印までを1区間として剣（Q1）の回数と速度を出す。
+# 同じ番号を2度打った場合は別の区間として出る。振りの「終了」行は命中の後に出るので、区切りは振りの合間に打つ
+scene_summary() {
+    grep -F -q "$TAG[場面] " "$1" || return 0
+    echo
+    echo "## 場面別の集計（目印ごと。段階 B のしきい値の判断に使う）"
+    awk -v tag="$TAG[場面] " '
+        # 一覧はログの表記のまま、最小・最大は数値で比べる
+        function num(s, key) { sub(".*" key, "", s); sub(/m\/s.*/, "", s); return s }
+        function add(kind, v) { n[kind]++; if (n[kind] <= 30) list[kind] = list[kind] (n[kind] > 1 ? " " : "") v
+            if (n[kind] == 1 || v + 0 < mn[kind]) mn[kind] = v + 0; if (n[kind] == 1 || v + 0 > mx[kind]) mx[kind] = v + 0 }
+        function sp(kind) { if (n[kind] == 0) return "なし"
+            return sprintf("%d件 最小%.2f 最大%.2f m/s [%s%s]", n[kind], mn[kind], mx[kind], list[kind], n[kind] > 30 ? " …" : "") }
+        function flush() {
+            if (name == "" && swings + hits + slow + again + keep == 0) return
+            printf "### %s（%s〜）\n", (name == "" ? "（最初の目印より前）" : name), start
+            printf "- 振り %d（空振り %d）／命中 %d／ゆっくり接触 %d／同じ振りで再接触 %d／触れ続け %d／追跡の途切れ %d／位置の飛び %d\n", swings, whiff, hits, slow, again, keep, lost, jump
+            printf "- 振りの最大刃先速度: %s\n", sp("swing")
+            printf "- ゆっくり接触の刃先速度: %s\n", sp("slow")
+            printf "- 命中時の刃先速度: %s\n", sp("hit")
+            swings = whiff = hits = slow = again = keep = lost = jump = 0
+            delete n; delete list; delete mn; delete mx
+        }
+        NR == 1 { start = substr($2, 1, 8) }
+        index($0, tag) { flush(); name = substr($0, index($0, tag) + length(tag)); start = substr($2, 1, 8); next }
+        index($0, "終了 最大") { swings++; add("swing", num($0, "最大")); if (index($0, "結果=空振り")) whiff++ }
+        index($0, "[Q1] 命中 振り#") { hits++; add("hit", num($0, "刃先")) }
+        index($0, "不命中：ゆっくり接触") { slow++; add("slow", num($0, "刃先")) }
+        index($0, "不命中：同じ振り") { again++ }
+        index($0, "触れ続け（追加の命中なし）") { keep++ }
+        index($0, "（追跡の途切れ") { lost++ }
+        index($0, "（位置の飛び）") { jump++ }
+        END { flush() }
+    ' "$1"
 }
 
 cmd_running() {
     require_device
     local pid
     pid="$("$ADB_BIN" shell pidof "$PACKAGE" 2>/dev/null | tr -d '\r')"
-    if [ -n "$pid" ]; then echo "実行中（pid $pid）"; else echo "停止（プロセスなし）"; fi
+    if [ -n "$pid" ]; then echo "実行中（pid ${pid}）"; else echo "停止（プロセスなし）"; fi
 }
 
 cmd_stop() {
@@ -264,5 +330,5 @@ case "$sub" in
     run) ADB_BIN="$(find_adb)" || exit 1; cmd_run "$@" ;;
     running) ADB_BIN="$(find_adb)" || exit 1; cmd_running ;;
     stop) ADB_BIN="$(find_adb)" || exit 1; cmd_stop ;;
-    *) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; [ -z "$sub" ] || exit 1 ;;
+    *) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; [ -z "$sub" ] || exit 1 ;;
 esac

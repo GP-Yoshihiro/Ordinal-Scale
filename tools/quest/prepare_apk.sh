@@ -79,13 +79,13 @@ if [ "$run_tests" = 1 ]; then
     code=$?
     if [ -f "$xml" ]; then
         summary="$(grep -o '<test-run [^>]*>' "$xml" | head -1 | grep -oE '(total|passed|failed|skipped)="[0-9]+"' | tr '\n' ' ')"
-        echo "結果: $summary（$xml）"
+        echo "結果: ${summary}（${xml}）"
     fi
     case "$code" in
         0) echo "OK: テストはすべて成功" ;;
         2) die "失敗したテストがあります。XML の failed の項目を Claude へ渡してください" ;;
         *) tail -40 "$LOG_DIR/${stamp}_editmode.log" >&2
-           die "Unity がテストを実行できませんでした（終了コード $code）。Unity Editor でこのプロジェクトを開いていれば閉じて再実行。そうでなければ上のログ（コンパイルエラーなど）を Claude へ渡してください" ;;
+           die "Unity がテストを実行できませんでした（終了コード ${code}）。Unity Editor でこのプロジェクトを開いていれば閉じて再実行。そうでなければ上のログ（コンパイルエラーなど）を Claude へ渡してください" ;;
     esac
 fi
 
@@ -98,9 +98,9 @@ code=$?
 grep -F "[OrdinalScale] Quest 設定検証" "$LOG_DIR/${stamp}_build.log" | head -1
 if [ "$code" -ne 0 ] || [ ! -f "$APK" ]; then
     grep -E "error|Error|NG" "$LOG_DIR/${stamp}_build.log" | head -20 >&2
-    die "APK のビルドに失敗しました（終了コード $code）。evidence の最新の …_Q0_Androidビルド.txt と上の行を Claude へ渡してください"
+    die "APK のビルドに失敗しました（終了コード ${code}）。evidence の最新の …_Q0_Androidビルド.txt と上の行を Claude へ渡してください"
 fi
-echo "OK: APK を作りました（$APK）"
+echo "OK: APK を作りました（${APK}）"
 
 # 3. APK の静的検査（以前の Q1・Q4 と同じ項目）
 echo "--- 3/3 APK の静的検査"
@@ -115,7 +115,7 @@ apksigner="$(sdk_tool apksigner)"
 ng=0
 {
     echo "Quest Q5 APK 静的検査"
-    echo "日時: $stamp／コミット: $(git -C "$REPO_ROOT" rev-parse --short HEAD)"
+    echo "日時: ${stamp}／コミット: $(git -C "$REPO_ROOT" rev-parse --short HEAD)"
     echo "対象: OrdinalScale/Builds/Android/OrdinalScale_Quest_dev.apk（GitHub に入れない）"
     echo "SHA-256: $(sha256_of "$APK")"
     echo "サイズ: $(du -h "$APK" | awk '{print $1}')"
@@ -140,7 +140,7 @@ ng=0
     echo "NG の件数: $ng"
 } > "$report"
 cat "$report"
-[ "$ng" -eq 0 ] || die "静的検査に NG があります（$report）"
+[ "$ng" -eq 0 ] || die "静的検査に NG があります（${report}）"
 
 echo
 echo "準備完了。次は tools/quest/quest_device.sh check → install（手順書 3章）"
